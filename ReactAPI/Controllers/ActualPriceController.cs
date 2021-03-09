@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,15 @@ namespace ReactAPI.Controllers
         public async Task<ActionResult<IEnumerable<ActualPrice>>> GetActualPrices()
         {
             return await _context.ActualPrices.ToListAsync();
+        }
+        
+        // GET: api/ActualPrice/BTC
+        [HttpGet("{currencyType}")]
+        public ActionResult<ActualPrice> GetActualPrice(string currencyType)
+        {
+            var actualPrice = _context.ActualPrices.FirstOrDefault(c => c.CurrencyType == currencyType);
+
+            return actualPrice;
         }
     }
 }
