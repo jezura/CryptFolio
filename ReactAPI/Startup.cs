@@ -10,8 +10,7 @@ using ReactAPI.models;
 
 namespace ReactAPI {
     public class Startup {
-        // TEST COMMIT
-		
+        
         public Startup(IConfiguration configuration) {
             Configuration = configuration;
         }

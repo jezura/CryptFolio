@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ReactAPI.models
@@ -13,9 +14,10 @@ namespace ReactAPI.models
 
         [Column(TypeName = "nvarchar(30)")]
         public string Source { get; set; }
-
-        public float PriceSell { get; set; }
-
-        public float PriceBuy { get; set; }
+        
+        [DataType(DataType.DateTime)]
+        [Column(TypeName = "DateTime")]
+        public DateTime LastUpdated { get; set; }
+        public float Price { get; set; }
     }
 }
