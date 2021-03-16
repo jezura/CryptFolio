@@ -9,6 +9,7 @@ namespace ReactAPI.models
         }
 
         public DbSet<ActualPrice> ActualPrices { get; set; }
+        public DbSet<HistoryPrice> HistoryPrices { get; set; }
 
     }
 }

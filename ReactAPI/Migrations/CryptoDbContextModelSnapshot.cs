@@ -42,6 +42,30 @@ namespace ReactAPI.Migrations
 
                     b.ToTable("ActualPrices");
                 });
+
+            modelBuilder.Entity("ReactAPI.models.HistoryPrice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<DateTime>("CaptureDate")
+                        .HasColumnType("DateTime");
+
+                    b.Property<string>("CurrencyType")
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<float>("Price")
+                        .HasColumnType("real");
+
+                    b.Property<string>("Source")
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HistoryPrices");
+                });
 #pragma warning restore 612, 618
         }
     }
