@@ -22,9 +22,20 @@ namespace ReactAPI.Controllers
         
         // GET: api/HistoryPrice
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<HistoryPrice>>> GetHistoryPrices()
+        public async Task<ActionResult<IEnumerable<HistoryPriceLight>>> GetHistoryPrices()
         {
-            return await _context.HistoryPrices.OrderBy(c => c.CurrencyType).ThenBy(d => d.CaptureDate).ToListAsync();
+            var historyLightPrices = new List<HistoryPriceLight>();
+            var historyPrices = new List<HistoryPrice>();
+            historyPrices = await _context.HistoryPrices.OrderBy(c => c.CurrencyType).ThenBy(d => d.CaptureDate)
+                .ToListAsync();
+            foreach(var hp in historyPrices){
+                HistoryPriceLight hpl = new HistoryPriceLight();
+                hpl.Price = hp.Price;
+                hpl.CaptureDate = hp.CaptureDate;
+                hpl.CurrencyType = hp.CurrencyType;
+                historyLightPrices.Add(hpl);
+            }
+            return historyLightPrices;
         }
         
         

@@ -19,6 +19,7 @@ namespace ReactAPI.Controllers
         private HttpClient _client;
         private readonly CryptoDbContext _dbcontext;
         private const string Source = "COINGECKO";
+        private const int DaysHistory = 30;
         
         public UpdatePricesController(CryptoDbContext context)
         {
@@ -31,7 +32,9 @@ namespace ReactAPI.Controllers
         [HttpGet]
         public async Task<Boolean> LoadActualPrices()
         {
-            HttpResponseMessage response = await _client.GetAsync("simple/price?ids=bitcoin%2Cethereum%2Cripple%2Clitecoin%2Cada%2Cdash%2Cbitcoin-cash&vs_currencies=usd&include_last_updated_at=true");
+            HttpResponseMessage response = await _client.GetAsync("simple/price?ids=" +
+                                                                  "bitcoin%2Cethereum%2Cbinancecoin%2Ctether%2Ccardano%2Cpolkadot%2Cripple%2Cuniswap%2Clitecoin%2Cchainlink" +
+                                                                  "&vs_currencies=usd&include_last_updated_at=true");
 
             if (response.IsSuccessStatusCode)
             {
@@ -40,10 +43,14 @@ namespace ReactAPI.Controllers
                 
                 updatePrice("BTC", "bitcoin", _dbcontext, jsonObject);
                 updatePrice("ETH", "ethereum", _dbcontext, jsonObject);
+                updatePrice("BNB", "binancecoin", _dbcontext, jsonObject);
+                updatePrice("USDT", "tether", _dbcontext, jsonObject);
+                updatePrice("ADA", "cardano", _dbcontext, jsonObject);
+                updatePrice("DOT", "polkadot", _dbcontext, jsonObject);
                 updatePrice("XRP", "ripple", _dbcontext, jsonObject);
-                updatePrice("DASH", "dash", _dbcontext, jsonObject);
+                updatePrice("UNI", "uniswap", _dbcontext, jsonObject);
                 updatePrice("LTC", "litecoin", _dbcontext, jsonObject);
-                updatePrice("BCH", "bitcoin-cash", _dbcontext, jsonObject);
+                updatePrice("LINK", "chainlink", _dbcontext, jsonObject);
                 return true;
             }
             return false;
@@ -57,10 +64,14 @@ namespace ReactAPI.Controllers
             
             await updatePriceHistory("BTC", "bitcoin", _dbcontext);
             await updatePriceHistory("ETH", "ethereum", _dbcontext);
+            await updatePriceHistory("BNB", "binancecoin", _dbcontext);
+            await updatePriceHistory("USDT", "tether", _dbcontext);
+            await updatePriceHistory("ADA", "cardano", _dbcontext);
+            await updatePriceHistory("DOT", "polkadot", _dbcontext);
             await updatePriceHistory("XRP", "ripple", _dbcontext);
-            await updatePriceHistory("DASH", "dash", _dbcontext);
+            await updatePriceHistory("UNI", "uniswap", _dbcontext);
             await updatePriceHistory("LTC", "litecoin", _dbcontext);
-            await updatePriceHistory("BCH", "bitcoin-cash", _dbcontext);
+            await updatePriceHistory("LINK", "chainlink", _dbcontext);
 
 
             return true;
@@ -91,19 +102,27 @@ namespace ReactAPI.Controllers
                 
                 if (jsonArray.Count > 0)
                 {
-                    // delete all entites of updated currency type
-                    List<HistoryPrice> entites = _dbcontext.HistoryPrices.Where(c => c.CurrencyType == CurrencyType).ToList();
+                    // get DateTime of newest HistoryPrice record
+                    DateTime timeLast = _dbcontext.HistoryPrices.Where(c => c.CurrencyType == CurrencyType).Max(c => c.CaptureDate);
+
+                    // delete all HistoryPrice older than 30 days
+                    List<HistoryPrice> entites = _dbcontext.HistoryPrices.Where(c => c.CurrencyType == CurrencyType && c.CaptureDate < timeLast.AddDays(-DaysHistory)).ToList();
                     _dbcontext.RemoveRange(entites);
                     
-                    // for all values from given jsonArray, create and save new entity to database
+                    
+                    // for all values from given jsonArray which are newest than newest HistoryPrice i our local DB, create and save new entity to database
                    for (int i = 0; i < jsonArray.Count; i++)
                     {
-                        HistoryPrice historyPrice = new HistoryPrice();
-                        historyPrice.Source = Source;
-                        historyPrice.CurrencyType = CurrencyType;
-                        historyPrice.CaptureDate = UnixTimeStampToDateTime(Double.Parse(jsonArray[i][0].ToString().Substring(0,10)));
-                        historyPrice.Price = float.Parse(jsonArray[i][1].ToString());
-                        _dbcontext.Add(historyPrice);
+                        DateTime dateTime = UnixTimeStampToDateTime(Double.Parse(jsonArray[i][0].ToString().Substring(0,10)));
+                        if (dateTime > timeLast)
+                        {
+                            HistoryPrice historyPrice = new HistoryPrice();
+                            historyPrice.Source = Source;
+                            historyPrice.CurrencyType = CurrencyType;
+                            historyPrice.CaptureDate = dateTime;
+                            historyPrice.Price = float.Parse(jsonArray[i][1].ToString());
+                            _dbcontext.Add(historyPrice);
+                        }
                     }
                 }
                 _dbcontext.SaveChanges();
