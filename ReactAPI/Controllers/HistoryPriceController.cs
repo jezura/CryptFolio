@@ -41,9 +41,20 @@ namespace ReactAPI.Controllers
         
         // GET: api/HistoryPrice/BTC
         [HttpGet("{currencyType}")]
-        public async Task<ActionResult<IEnumerable<HistoryPrice>>> GetHistoryPricesByCurrencyType(string currencyType)
+        public async Task<ActionResult<IEnumerable<HistoryPriceLight>>> GetHistoryPricesByCurrencyType(string currencyType)
         {
-            return await _context.HistoryPrices.Where(c => c.CurrencyType == currencyType).OrderBy(d => d.CaptureDate).ToListAsync();
+            var historyLightPrices = new List<HistoryPriceLight>();
+            var historyPrices = new List<HistoryPrice>();
+            
+            historyPrices =  await _context.HistoryPrices.Where(c => c.CurrencyType == currencyType).OrderBy(d => d.CaptureDate).ToListAsync();
+            foreach(var hp in historyPrices){
+                HistoryPriceLight hpl = new HistoryPriceLight();
+                hpl.Price = hp.Price;
+                hpl.CaptureDate = hp.CaptureDate;
+                hpl.CurrencyType = hp.CurrencyType;
+                historyLightPrices.Add(hpl);
+            }
+            return historyLightPrices;
         }
     }
 }
