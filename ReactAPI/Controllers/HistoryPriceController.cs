@@ -25,8 +25,7 @@ namespace ReactAPI.Controllers
         public async Task<ActionResult<IEnumerable<HistoryPriceLight>>> GetHistoryPrices()
         {
             var historyLightPrices = new List<HistoryPriceLight>();
-            var historyPrices = new List<HistoryPrice>();
-            historyPrices = await _context.HistoryPrices.OrderBy(c => c.CurrencyType).ThenBy(d => d.CaptureDate)
+            List<HistoryPrice> historyPrices = await _context.HistoryPrices.OrderBy(c => c.CurrencyType).ThenBy(d => d.CaptureDate)
                 .ToListAsync();
             foreach(var hp in historyPrices){
                 HistoryPriceLight hpl = new HistoryPriceLight();
@@ -44,9 +43,8 @@ namespace ReactAPI.Controllers
         public async Task<ActionResult<IEnumerable<HistoryPriceLight>>> GetHistoryPricesByCurrencyType(string currencyType)
         {
             var historyLightPrices = new List<HistoryPriceLight>();
-            var historyPrices = new List<HistoryPrice>();
             
-            historyPrices =  await _context.HistoryPrices.Where(c => c.CurrencyType == currencyType).OrderBy(d => d.CaptureDate).ToListAsync();
+            List<HistoryPrice> historyPrices =  await _context.HistoryPrices.Where(c => c.CurrencyType == currencyType).OrderBy(d => d.CaptureDate).ToListAsync();
             foreach(var hp in historyPrices){
                 HistoryPriceLight hpl = new HistoryPriceLight();
                 hpl.Price = hp.Price;

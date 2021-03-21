@@ -22,18 +22,30 @@ namespace ReactAPI.Controllers
         
         // GET: api/ActualPrice
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ActualPrice>>> GetActualPrices()
+        public async Task<ActionResult<IEnumerable<ActualPriceLight>>> GetActualPrices()
         {
-            return await _context.ActualPrices.ToListAsync();
+            var actualLightPrices = new List<ActualPriceLight>();
+            List<ActualPrice> actualPrices =  await _context.ActualPrices.ToListAsync();
+            foreach(var ap in actualPrices){
+                ActualPriceLight apl = new ActualPriceLight();
+                apl.Price = ap.Price;
+                apl.LastUpdated = ap.LastUpdated;
+                apl.CurrencyType = ap.CurrencyType;
+                actualLightPrices.Add(apl);
+            }
+            return actualLightPrices;
         }
         
         // GET: api/ActualPrice/BTC
         [HttpGet("{currencyType}")]
-        public ActionResult<ActualPrice> GetActualPrice(string currencyType)
+        public ActionResult<ActualPriceLight> GetActualPrice(string currencyType)
         {
             var actualPrice = _context.ActualPrices.FirstOrDefault(c => c.CurrencyType == currencyType);
-
-            return actualPrice;
+            ActualPriceLight acl = new ActualPriceLight();
+            acl.Price = actualPrice.Price;
+            acl.CurrencyType = actualPrice.CurrencyType;
+            acl.LastUpdated = acl.LastUpdated;
+            return acl;
         }
     }
 }
