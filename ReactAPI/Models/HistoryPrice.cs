@@ -2,9 +2,9 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ReactAPI.models
+namespace ReactAPI.Models
 {
-    public class HistoryPrice
+    public class HistoryPrice : IEntityBase
     {
         [Key]
         public int Id { get; set; }

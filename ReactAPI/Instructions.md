@@ -5,8 +5,8 @@
 
 #EF terminal console dotnet commands
 
-#dotnet tool install --global dotnet-ef
-#dotnet ef
-#dotnet ef migrations add InitialCreate
-#dotnet ef migrations remove
-#dotnet ef database update InitialCreate
+- dotnet tool install --global dotnet-ef (instalace entity frameworku)
+- dotnet ef
+- dotnet ef migrations add InitialCreate (vytvori migraci podle)
+- dotnet ef database update InitialCreate (updatnuti migrace do DB)
+- dotnet ef migrations remove (vymazani migrace)

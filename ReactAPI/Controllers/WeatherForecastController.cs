@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
@@ -20,6 +20,7 @@ namespace ReactAPI.Controllers {
 		}
 
 		[HttpGet]
+		[Authorize]
 		public IEnumerable<WeatherForecast> Get() {
 			var rng = new Random();
 			return Enumerable.Range(1, 5).Select(index => new WeatherForecast {
