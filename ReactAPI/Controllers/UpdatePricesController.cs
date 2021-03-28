@@ -4,7 +4,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using ReactAPI.Helper;
 using ReactAPI.Models;
@@ -127,7 +126,7 @@ namespace ReactAPI.Controllers
                     {
                         timeLast = _dbcontext.HistoryPrices.Where(c => c.CurrencyType == CurrencyType).Max(c => c.CaptureDate);
                     }
-                    catch (Exception e)
+                    catch (Exception)
                     {
                         timeLast = DateTime.Now.AddMonths(-DaysHistory);
                     }

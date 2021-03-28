@@ -1,7 +1,6 @@
 ﻿using System;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ReactAPI.Models;
 using ReactAPI.Models.Auth;
 using ReactAPI.Services;
 
@@ -20,35 +19,39 @@ namespace ReactAPI.Controllers {
 
 		[HttpPost]
 		[Route("refresh")]
-		public IActionResult Refresh(Tokens tokenApiModel)
+		public IActionResult Refresh([FromBody]Tokens tokens)
 		{
-			if (tokenApiModel is null)
+			if (tokens is null)
 				return BadRequest("Invalid client request");
 			
-			var principal = tokenService.GetPrincipalFromExpiredToken(tokenApiModel.AccessToken);
+			var principal = tokenService.GetPrincipalFromExpiredToken(tokens.AccessToken);
+			if (principal.Identity == null)
+				return BadRequest("Invalid token identity");
 			var username = principal.Identity.Name; //this is mapped to the Name claim by default
 			var user = userService.GetUserByUsername(username);
-			
-			if (user?.RefreshToken == null || user.RefreshToken != tokenApiModel.RefreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
+		
+			if (user?.RefreshToken == null || user.RefreshToken != tokens.RefreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
 				return BadRequest("Invalid client request");
+		
+			var newTokens = tokenService.GenerateTokens(principal.Claims);
+			userService.UpdateRefreshToken(user, newTokens.RefreshToken);
+		
+			return new ObjectResult(new {accessToken = newTokens.AccessToken, refreshToken = newTokens.RefreshToken});
 			
-			var tokens = tokenService.GenerateTokens(principal.Claims);
-			userService.UpdateRefreshToken(user, tokens.RefreshToken);
-			
-			return new ObjectResult(new {tokens});
 		}
 		
 		[HttpPost, Authorize]
 		[Route("revoke")]
-		public IActionResult Revoke()
-		{
-			if (User.Identity == null) return NoContent();
+		public IActionResult Revoke() {
+			if (User.Identity == null) return Problem(statusCode: 500, instance: User.ToString(), detail: "User.Identity is null");
 			var username = User.Identity.Name;
 			var user = userService.GetUserByUsername(username);
 			if (user == null) return BadRequest();
 			userService.UpdateRefreshToken(user, null);
-
-			return NoContent();
+			//SignOut(); No authenticationScheme was specified, and there was no DefaultSignOutScheme found.
+			//The default schemes can be set using either AddAuthentication(string defaultScheme)
+			//or AddAuthentication(Action<AuthenticationOptions> configureOptions).
+			return Ok(new { msg = $"User: {user.Username} was successfully logged out."});
 		}
 	}
 }

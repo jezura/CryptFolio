@@ -7,7 +7,7 @@ namespace ReactAPI.Models.Auth {
 		public int Id { get; set; }
 		public string RefreshToken { get; set; }
 		[DataType(DataType.DateTime)]
-		public DateTime RefreshTokenExpiryTime { get; set; }
+		public DateTime? RefreshTokenExpiryTime { get; set; }
 
 
 	}

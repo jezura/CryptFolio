@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using ReactAPI.Models.Auth;
@@ -23,25 +24,28 @@ namespace ReactAPI.Controllers {
 				return BadRequest("Invalid client request");
 
 			var user = userService.GetUserByUsername(login.Username);
-			if (user == null) 
+			var validPassword = UserService.VerifyPassword(user, login.Password);
+			if (user == null || !validPassword) 
 				return Unauthorized();
 
 			var claims = new List<Claim> {
 				new(ClaimTypes.Name, user.Username),
-				// new(ClaimTypes.Role, "Admin")
+				new(ClaimTypes.Role, "Admin"),
 			};
 			
 			var tokens = tokenService.GenerateTokens(claims);
 			userService.UpdateRefreshToken(user, tokens.RefreshToken);
 			
-			return Ok(new {tokens});
+			return Ok(new {accessToken = tokens.AccessToken, refreshToken = tokens.RefreshToken});
 		}
 
 		[HttpPost, Route("register")]
 		public IActionResult Register([FromBody] UserRegistration userReg) {
-			if (!ModelState.IsValid) return BadRequest(new { message = "Validation error" });
-			
-			return Ok();
+			if(!userService.VerifyEmail(userReg.Email)) ModelState.AddModelError("Email", "User with same email already exists!");
+			if(!userService.VerifyUsername(userReg.Username)) ModelState.AddModelError("Username", "User with same username already exists!");
+			if (!ModelState.IsValid) return BadRequest(ModelState);
+			userService.RegisterUser(userReg);	
+			return Ok(new {msg = "User successfully registered."});
 		}
 
 		[AcceptVerbs("GET", "POST")]
