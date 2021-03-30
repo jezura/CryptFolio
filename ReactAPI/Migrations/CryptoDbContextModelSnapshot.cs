@@ -127,6 +127,7 @@ namespace ReactAPI.Migrations
                         .HasColumnType("DateTime");
 
                     b.Property<string>("CryptoId")
+                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<float>("Price")
@@ -144,7 +145,9 @@ namespace ReactAPI.Migrations
                 {
                     b.HasOne("ReactAPI.Models.Crypto", "Crypto")
                         .WithMany()
-                        .HasForeignKey("CryptoId");
+                        .HasForeignKey("CryptoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

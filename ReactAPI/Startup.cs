@@ -47,6 +47,8 @@ namespace ReactAPI {
             services.AddDbContext<CryptoDbContext>(options =>
                 options.UseSqlServer(conf.GetConnectionString("DevConnection")));
 
+            services.AddMemoryCache();
+
             // In production, the React files will be served from this directory
             services.AddSpaStaticFiles(configuration => { configuration.RootPath = "ClientApp/build"; });
         }

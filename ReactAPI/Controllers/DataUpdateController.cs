@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using ReactAPI.Helper;
 using ReactAPI.Models;
+using ReactAPI.Utils;
 
 namespace ReactAPI.Controllers
 {
@@ -18,19 +19,7 @@ namespace ReactAPI.Controllers
         private HttpClient _client;
         private readonly CryptoDbContext _dbcontext;
         private const int DaysHistory = 30;
-        private static string[] supportedCryptos = new string[100]
-        {
-            "bitcoin", "ethereum", "binancecoin", "tether", "cardano", "polkadot", "ripple", "uniswap", "theta-token", "litecoin",
-            "chainlink", "usd-coin", "bitcoin-cash", "stellar", "wrapped-bitcoin", "filecoin", "terra-luna", "dogecoin", "vechain", "crypto-com-chain",
-            "solana", "kusama", "cosmos", "tron", "aave", "monero", "eos", "iota", "bitcoin-cash-sv", "avalanche-2",
-            "okb", "binance-usd", "tezos", "ftx-token", "nem", "algorand", "neo", "hedera-hashgraph", "dai", "chiliz",
-            "compound-ether", "compound-usd-coin", "cdai", "havven", "elrond-erd-2", "pancakeswap-token", "huobi-token", "bittorrent-2", "enjincoin", "sushi",
-            "decred", "dash", "the-graph", "zilliqa", "holotoken", "leo-token", "harmony", "near", "maker", "matic-network",
-            "celsius-degree-token", "pundi-x", "ecomi", "compound-governance-token", "ravencoin", "basic-attention-token", "huobi-btc", "zcash", "terrausd", "bmax",
-            "decentraland", "thorchain", "nexo", "ethereum-classic", "icon", "blockstack", "uma", "bancor", "ontology", "arweave",
-            "siacoin", "ankr", "yearn-finance", "waves", "0x", "swissborg", "reserve-rights-token", "ethos", "flow", "fantom",
-            "xsushi", "digibyte", "dent", "republic-protocol", "iostoken", "paxos-standard", "amp-token", "omisego", "qtum", "curve-dao-token"				
-        };
+        private static readonly string[] supportedCryptos = SupportedCryptos.GetSupportedCryptos();
         
         public DataUpdateController(CryptoDbContext context)
         {
@@ -88,7 +77,7 @@ namespace ReactAPI.Controllers
             foreach (var crypto in jsonArray)
             {
                 JObject jsonObject = (JObject) crypto;
-                foreach (var supportedCrypto in supportedCryptos)
+                foreach (var supportedCrypto in SupportedCryptos.GetSupportedCryptos())
                 {
                     if (jsonObject["id"].ToString().Equals(supportedCrypto))
                     {
@@ -152,7 +141,7 @@ namespace ReactAPI.Controllers
                     // for all values from given jsonArray which are newest than newest HistoryPrice i our local DB, create and save new entity to database
                    for (int i = 0; i < jsonArray.Count; i++)
                     {
-                        DateTime dateTime = UnixTimeStampToDateTime(Double.Parse(jsonArray[i][0].ToString().Substring(0,10)));
+                        DateTime dateTime = UnixTimestampConverter.UnixTimeStampToDateTime(Double.Parse(jsonArray[i][0].ToString().Substring(0,10)));
                         if (dateTime > timeLast)
                         {
                             HistoryPrice historyPrice = new HistoryPrice();
@@ -166,15 +155,6 @@ namespace ReactAPI.Controllers
                 // COMMIT O DB
                 _dbcontext.SaveChanges();
             }
-        }
-
-        // Method converts UNIX timestamp double value to valid DateTime format
-        public static DateTime UnixTimeStampToDateTime(double unixTimeStamp)
-        {
-            // Unix timestamp is seconds past epoch
-            DateTime dtDateTime = new DateTime(1970,1,1,0,0,0,0,DateTimeKind.Utc);
-            dtDateTime = dtDateTime.AddSeconds( unixTimeStamp ).ToLocalTime();
-            return dtDateTime;
         }
     }
 }

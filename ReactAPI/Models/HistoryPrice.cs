@@ -10,7 +10,7 @@ namespace ReactAPI.Models
         [Column("id")]
         public int Id { get; set; }
         
-        [Column("crypto_id")]
+        [Required, Column("crypto_id")]
         public virtual Crypto Crypto { get; set; }
         
         [DataType(DataType.DateTime)]
