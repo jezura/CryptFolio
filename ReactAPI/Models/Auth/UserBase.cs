@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace ReactAPI.Models.Auth {
@@ -13,10 +14,12 @@ namespace ReactAPI.Models.Auth {
 		[Required, MaxLength(70), MinLength(3)]
 		[DataType(DataType.Password)]
 		public string Password { get; init; }
-		[BindNever]
+		
+		[Column(TypeName = "nvarchar(300)"), BindNever]
 		public string Salt { get; init; }
 
 		[DataType(DataType.DateTime), BindNever]
+		[Column(TypeName = "DateTime")]
 		public DateTime Created { get; init; }
 	}
 }

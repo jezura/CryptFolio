@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
 using ReactAPI.Models;
 
 namespace ReactAPI.Controllers {
@@ -18,36 +20,65 @@ namespace ReactAPI.Controllers {
 
 		// GET: api/HistoryPrice
 		[HttpGet]
-		public async Task<ActionResult<IEnumerable<HistoryPriceLight>>> GetHistoryPrices() {
-			var historyLightPrices = new List<HistoryPriceLight>();
-			List<HistoryPrice> historyPrices = await _context.HistoryPrices.OrderBy(c => c.CurrencyType)
-				.ThenBy(d => d.CaptureDate)
-				.ToListAsync();
-			foreach (var hp in historyPrices) {
-				HistoryPriceLight hpl = new HistoryPriceLight {
-					Price = hp.Price,
-					CaptureDate = hp.CaptureDate,
-					CurrencyType = hp.CurrencyType
-				};
-				historyLightPrices.Add(hpl);
-			}
-
-			return historyLightPrices;
+		public async Task<ActionResult<IEnumerable<HistoryPrice>>> GetAllHistoryPrices() {
+			return await _context.HistoryPrices.ToListAsync();
 		}
 
 
-		// GET: api/HistoryPrice/BTC
-		[HttpGet("{currencyType}")]
-		public async Task<ActionResult<IEnumerable<HistoryPriceLight>>> GetHistoryPricesByCurrencyType(string currencyType) {
+		// GET: api/HistoryPrice/bitcoin
+		[HttpGet("{cryptoId}")]
+		public async Task<ActionResult<GraphUnix>> GetGraphUnixByCryptoId(string cryptoId) {
 			List<HistoryPrice> historyPrices =
-				await _context.HistoryPrices.Where(c => c.CurrencyType == currencyType)
+				await _context.HistoryPrices.Where(hp => hp.Crypto.Id == cryptoId)
 					.OrderBy(d => d.CaptureDate)
 					.ToListAsync();
-			return historyPrices.Select(hp => new HistoryPriceLight {
-				Price = hp.Price,
-				CaptureDate = hp.CaptureDate,
-				CurrencyType = hp.CurrencyType
-			}).ToList();
+			
+			GraphUnix graphUnix = new GraphUnix();
+			
+			double[][] prices = new double[historyPrices.Count][];
+			
+			for (int i = 0; i < historyPrices.Count; i++)
+			{
+				prices[i] = new double[2];
+				prices[i][0] = historyPrices[i].Price;
+				prices[i][1] = DateTimeToUnixTimeStamp(historyPrices[i].CaptureDate);
+			}
+
+			graphUnix.CryptoId = cryptoId;
+			graphUnix.Prices = prices;
+			return graphUnix;
+		}
+		
+		// GET: api/HistoryPrice/datetime/bitcoin
+		[HttpGet("datetime/{cryptoId}")]
+		public async Task<ActionResult<GraphDateTime>> GetGraphDateTimeByCryptoId(string cryptoId) {
+			List<HistoryPrice> historyPrices =
+				await _context.HistoryPrices.Where(hp => hp.Crypto.Id == cryptoId)
+					.OrderBy(d => d.CaptureDate)
+					.ToListAsync();
+			
+			GraphDateTime graphDateTime = new GraphDateTime();
+			
+			float[] prices = new float[historyPrices.Count];
+			DateTime[] dateTimes = new DateTime[historyPrices.Count];
+			
+			for (int i = 0; i < historyPrices.Count; i++)
+			{
+				prices[i] = historyPrices[i].Price;
+				dateTimes[i] = historyPrices[i].CaptureDate;
+			}
+
+			graphDateTime.CryptoId = cryptoId;
+			graphDateTime.Prices = prices;
+			graphDateTime.DateTimes = dateTimes;
+			return graphDateTime;
+		}
+		
+		public static double DateTimeToUnixTimeStamp(DateTime dateTime)
+		{
+			// Unix timestamp is seconds past epoch
+			DateTime date = new DateTime(1970,1,1,0,0,0,0,DateTimeKind.Utc);
+			return (dateTime - date).TotalSeconds;
 		}
 	}
 }

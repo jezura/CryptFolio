@@ -1,40 +1,100 @@
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('BTC', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('ETH', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('BNB', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('USDT', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('ADA', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('DOT', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('XRP', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('UNI', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('LTC', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('LINK', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('USDC', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('BCH', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('XLM', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('LUNA', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('THETA', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('WBTC', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('DOGE', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('VET', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('CRO', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
-INSERT INTO ActualPrices (CurrencyType, Source, LastUpdated, Price) 
-VALUES ('ATOM', 'COINGECKO', '2021-03-21 15:23:54.000', 1);
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('bitcoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ethereum', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('binancecoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('tether', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('cardano', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('polkadot', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ripple', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('uniswap', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('theta-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('litecoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('chainlink', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('usd-coin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('bitcoin-cash', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('stellar', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('wrapped-bitcoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('filecoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('terra-luna', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('dogecoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('vechain', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('crypto-com-chain', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('solana', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('kusama', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('cosmos', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('tron', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('aave', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('monero', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('eos', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('iota', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('bitcoin-cash-sv', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('avalanche-2', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('okb', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('binance-usd', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('tezos', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ftx-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('nem', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('algorand', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('neo', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('hedera-hashgraph', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('dai', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('chiliz', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('compound-ether', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('compound-usd-coin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('cdai', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('havven', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('elrond-erd-2', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('pancakeswap-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('huobi-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('bittorrent-2', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('enjincoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('sushi', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('decred', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('dash', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('the-graph', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('zilliqa', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('holotoken', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('leo-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('harmony', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('near', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('maker', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('matic-network', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('celsius-degree-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('pundi-x', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ecomi', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('compound-governance-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ravencoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('basic-attention-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('huobi-btc', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('zcash', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('terrausd', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('bmax', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('decentraland', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('thorchain', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('nexo', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ethereum-classic', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('icon', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('blockstack', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('uma', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('bancor', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ontology', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('arweave', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('siacoin', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ankr', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('yearn-finance', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('waves', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('0x', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('swissborg', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('reserve-rights-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('ethos', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('flow', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('fantom', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('xsushi', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('digibyte', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('dent', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('republic-protocol', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('iostoken', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('paxos-standard', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('amp-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('omisego', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('qtum', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');
+INSERT INTO Cryptos (id, market_cap_rank, image, name, symbol, price_change_24h, price_change_percentage_24h, ath, current_price, last_updated) VALUES ('curve-dao-token', 1, 'xyz', 'xyz','xyz', 1.1, 1.1, 1.1, 10, '2021-03-21 15:23:54.000');

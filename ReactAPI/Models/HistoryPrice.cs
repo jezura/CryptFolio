@@ -4,21 +4,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ReactAPI.Models
 {
-    public class HistoryPrice : IEntityBase
+    public class HistoryPrice
     {
         [Key]
+        [Column("id")]
         public int Id { get; set; }
-
-        [Column(TypeName = "nvarchar(30)")]
-        public string CurrencyType { get; set; }
-
-        [Column(TypeName = "nvarchar(30)")]
-        public string Source { get; set; }
+        
+        [Column("crypto_id")]
+        public virtual Crypto Crypto { get; set; }
         
         [DataType(DataType.DateTime)]
-        [Column(TypeName = "DateTime")]
+        [Column("capture_date", TypeName = "DateTime")]
         public DateTime CaptureDate { get; set; }
         
+        [Column("price")]
         public float Price { get; set; }
     }
 }

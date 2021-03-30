@@ -32,13 +32,15 @@ namespace ReactAPI.Services {
 			_dbContext.SaveChanges();
 		}
 
-		public void RegisterUser(UserRegistration userReg) {
+		public void RegisterUser(UserRegistration userReg)
+		{
+			var generatedSalt = AuthUtils.GenerateNumber128Bit();
 			var user = new User {
 				Created = DateTime.Now,
 				Email = userReg.Email,
 				Username = userReg.Username,
-				Salt = AuthUtils.GenerateNumber128Bit(),
-				Password = AuthUtils.HashString(userReg.Password)
+				Salt = generatedSalt,
+				Password = AuthUtils.HashString(userReg.Password, generatedSalt)
 			};
 			_dbContext.Users.Add(user);
 			_dbContext.SaveChanges();
@@ -47,5 +49,6 @@ namespace ReactAPI.Services {
 		public static bool VerifyPassword(User user, string loginPassword) {
 			return user.Password.Equals(AuthUtils.HashString(loginPassword, user.Salt));
 		}
+		
 	}
 }

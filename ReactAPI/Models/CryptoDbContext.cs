@@ -8,7 +8,7 @@ namespace ReactAPI.Models
         public CryptoDbContext(DbContextOptions<CryptoDbContext> options):base(options)
         {}
 
-        public DbSet<ActualPrice> ActualPrices { get; set; }
+        public DbSet<Crypto> Cryptos { get; set; }
         public DbSet<HistoryPrice> HistoryPrices { get; set; }
         public DbSet<User> Users { get; set; }
         
@@ -20,6 +20,10 @@ namespace ReactAPI.Models
             
             modelBuilder.Entity<User>()
                 .HasIndex(u => new { u.Username })
+                .IsUnique();
+            
+            modelBuilder.Entity<Crypto>()
+                .HasIndex(c => new { c.Id })
                 .IsUnique();
         }
 
