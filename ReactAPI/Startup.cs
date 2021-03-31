@@ -44,6 +44,7 @@ namespace ReactAPI {
 
             services.AddTransient<ITokenService, TokenService>();
             services.AddTransient<UserService>();
+            services.AddTransient<TransactionService>();
             services.AddDbContext<CryptoDbContext>(options =>
                 options.UseSqlServer(conf.GetConnectionString("DevConnection")));
 

@@ -141,11 +141,70 @@ namespace ReactAPI.Migrations
                     b.ToTable("HistoryPrices");
                 });
 
+            modelBuilder.Entity("ReactAPI.Models.Transaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnName("id")
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnName("action")
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<float>("Amount")
+                        .HasColumnName("amount")
+                        .HasColumnType("real");
+
+                    b.Property<string>("CryptoId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnName("date")
+                        .HasColumnType("DateTime");
+
+                    b.Property<float>("PriceAtDatePerCoin")
+                        .HasColumnName("price_per_coin")
+                        .HasColumnType("real");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CryptoId");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Transactions");
+                });
+
             modelBuilder.Entity("ReactAPI.Models.HistoryPrice", b =>
                 {
                     b.HasOne("ReactAPI.Models.Crypto", "Crypto")
                         .WithMany()
                         .HasForeignKey("CryptoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ReactAPI.Models.Transaction", b =>
+                {
+                    b.HasOne("ReactAPI.Models.Crypto", "Crypto")
+                        .WithMany()
+                        .HasForeignKey("CryptoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ReactAPI.Models.Auth.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

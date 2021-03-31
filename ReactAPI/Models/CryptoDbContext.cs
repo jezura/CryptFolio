@@ -10,6 +10,7 @@ namespace ReactAPI.Models
 
         public DbSet<Crypto> Cryptos { get; set; }
         public DbSet<HistoryPrice> HistoryPrices { get; set; }
+        public DbSet<Transaction> Transactions { get; set; }
         public DbSet<User> Users { get; set; }
         
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -24,6 +25,10 @@ namespace ReactAPI.Models
             
             modelBuilder.Entity<Crypto>()
                 .HasIndex(c => new { c.Id })
+                .IsUnique();
+            
+            modelBuilder.Entity<Transaction>()
+                .HasIndex(t => new { t.Id })
                 .IsUnique();
         }
 
