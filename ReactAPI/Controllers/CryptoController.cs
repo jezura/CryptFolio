@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ReactAPI.Models;
+using ReactAPI.Services;
 
 namespace ReactAPI.Controllers
 {
@@ -12,11 +13,11 @@ namespace ReactAPI.Controllers
     [ApiController]
     public class CryptoController : ControllerBase
     {
-        private readonly CryptoDbContext _context;
+        private readonly CryptoService cryptoService;
         
-        public CryptoController(CryptoDbContext context)
+        public CryptoController(CryptoService cryptoService)
         {
-            _context = context;
+            this.cryptoService = cryptoService;
         }
         
         
@@ -24,14 +25,14 @@ namespace ReactAPI.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Crypto>>> GetAllCryptos()
         {
-            return await _context.Cryptos.ToListAsync();
+            return await cryptoService.GetAllCryptosAsync();
         }
         
         // GET: api/Crypto/bitcoin
         [HttpGet("{cryptoId}")]
         public async Task<ActionResult<Crypto>> GetCryptoByCryptoId(string cryptoId)
         {
-            return await _context.Cryptos.FirstOrDefaultAsync(c => c.Id == cryptoId);
+            return await cryptoService.GetCryptoByCryptoIdAsync(cryptoId);
         }
     }
 }

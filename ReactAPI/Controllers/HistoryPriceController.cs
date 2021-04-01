@@ -6,28 +6,30 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using ReactAPI.Models;
+using ReactAPI.Services;
 using ReactAPI.Utils;
 
 namespace ReactAPI.Controllers {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class HistoryPriceController : ControllerBase {
-		private readonly CryptoDbContext _context;
+	public class HistoryPriceController : ControllerBase
+	{
+
+		private readonly HistoryPriceService historyPriceService;
 		private static readonly string[] supportedCryptos = SupportedCryptos.GetSupportedCryptos();
 		private IMemoryCache _memoryCache;
 
-		public HistoryPriceController(CryptoDbContext context, IMemoryCache memoryCache) {
-			_context = context;
+		public HistoryPriceController(HistoryPriceService historyPriceService, IMemoryCache memoryCache) {
+			this.historyPriceService = historyPriceService;
 			_memoryCache = memoryCache;
 		}
 
 		// GET: api/HistoryPrice/bitcoin
 		[HttpGet("{cryptoId}")]
-		public async Task<ActionResult<GraphUnix>> GetGraphUnixByCryptoId(string cryptoId) {
+		public async Task<ActionResult<GraphUnix>> GetGraphUnixByCryptoId(string cryptoId)
+		{
 			List<HistoryPrice> historyPrices =
-				await _context.HistoryPrices.Where(hp => hp.Crypto.Id == cryptoId)
-					.OrderBy(d => d.CaptureDate)
-					.ToListAsync();
+				await historyPriceService.GetAllHistoryPricesForCryptoIdOrderByCaptureDateAsync(cryptoId);
 			
 			GraphUnix graphUnix = new GraphUnix();
 			
@@ -47,11 +49,10 @@ namespace ReactAPI.Controllers {
 		
 		// GET: api/HistoryPrice/datetime/bitcoin
 		[HttpGet("datetime/{cryptoId}")]
-		public async Task<ActionResult<GraphDateTime>> GetGraphDateTimeByCryptoId(string cryptoId) {
+		public async Task<ActionResult<GraphDateTime>> GetGraphDateTimeByCryptoId(string cryptoId)
+		{
 			List<HistoryPrice> historyPrices =
-				await _context.HistoryPrices.Where(hp => hp.Crypto.Id == cryptoId)
-					.OrderBy(d => d.CaptureDate)
-					.ToListAsync();
+				await historyPriceService.GetAllHistoryPricesForCryptoIdOrderByCaptureDateAsync(cryptoId);
 			
 			GraphDateTime graphDateTime = new GraphDateTime();
 			
@@ -81,9 +82,8 @@ namespace ReactAPI.Controllers {
 				foreach (var supportedCrypto in supportedCryptos)
 				{
 					List<HistoryPrice> historyPrices =
-						await _context.HistoryPrices.Where(hp => hp.Crypto.Id == supportedCrypto)
-							.OrderBy(d => d.CaptureDate)
-							.ToListAsync();
+						await historyPriceService
+							.GetAllHistoryPricesForCryptoIdOrderByCaptureDateAsync(supportedCrypto);
 			
 					GraphUnix graphUnix = new GraphUnix();
 			
@@ -115,9 +115,7 @@ namespace ReactAPI.Controllers {
 			foreach (var supportedCrypto in supportedCryptos)
 			{
 				List<HistoryPrice> historyPrices =
-					await _context.HistoryPrices.Where(hp => hp.Crypto.Id == supportedCrypto)
-						.OrderBy(d => d.CaptureDate)
-						.ToListAsync();
+					await historyPriceService.GetAllHistoryPricesForCryptoIdOrderByCaptureDateAsync(supportedCrypto);
 				
 				GraphDateTime graphDateTime = new GraphDateTime();
 			
@@ -136,7 +134,5 @@ namespace ReactAPI.Controllers {
 			}
 			return graphDateTimeList;
 		}
-		
-		
 	}
 }
