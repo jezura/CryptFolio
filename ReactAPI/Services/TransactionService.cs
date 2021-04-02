@@ -23,10 +23,10 @@ namespace ReactAPI.Services {
 			return await _dbContext.Transactions.Where(t => t.UserId == userId).ToListAsync();
 		}
 
-		public void SaveTransaction(Transaction transaction)
+		public async Task SaveTransactionAsync(Transaction transaction)
 		{
-			_dbContext.Transactions.Add(transaction);
-			_dbContext.SaveChanges();
+			await _dbContext.Transactions.AddAsync(transaction);
+			await _dbContext.SaveChangesAsync();
 		}
 	}
 }

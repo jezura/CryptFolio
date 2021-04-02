@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReactAPI.Models.Auth;
@@ -19,7 +20,7 @@ namespace ReactAPI.Controllers {
 
 		[HttpPost]
 		[Route("refresh")]
-		public IActionResult Refresh([FromBody]Tokens tokens)
+		public async Task<IActionResult> Refresh([FromBody]Tokens tokens)
 		{
 			if (tokens is null)
 				return BadRequest("Invalid client request");
@@ -28,13 +29,13 @@ namespace ReactAPI.Controllers {
 			if (principal.Identity == null)
 				return BadRequest("Invalid token identity");
 			var username = principal.Identity.Name; //this is mapped to the Name claim by default
-			var user = userService.GetUserByUsername(username);
+			var user = await userService.GetUserByUsernameAsync(username);
 		
 			if (user?.RefreshToken == null || user.RefreshToken != tokens.RefreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
 				return BadRequest("Invalid client request");
 		
 			var newTokens = tokenService.GenerateTokens(principal.Claims);
-			userService.UpdateRefreshToken(user, newTokens.RefreshToken);
+			await userService.UpdateRefreshTokenAsync(user, newTokens.RefreshToken);
 		
 			return new ObjectResult(new {accessToken = newTokens.AccessToken, refreshToken = newTokens.RefreshToken});
 			
@@ -42,12 +43,12 @@ namespace ReactAPI.Controllers {
 		
 		[HttpPost, Authorize]
 		[Route("revoke")]
-		public IActionResult Revoke() {
+		public async Task<IActionResult> Revoke() {
 			if (User.Identity == null) return Problem(statusCode: 500, instance: User.ToString(), detail: "User.Identity is null");
 			var username = User.Identity.Name;
-			var user = userService.GetUserByUsername(username);
+			var user = await userService.GetUserByUsernameAsync(username);
 			if (user == null) return BadRequest();
-			userService.UpdateRefreshToken(user, null);
+			await userService.UpdateRefreshTokenAsync(user, null);
 			//SignOut(); No authenticationScheme was specified, and there was no DefaultSignOutScheme found.
 			//The default schemes can be set using either AddAuthentication(string defaultScheme)
 			//or AddAuthentication(Action<AuthenticationOptions> configureOptions).

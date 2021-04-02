@@ -33,9 +33,9 @@ namespace ReactAPI.Controllers {
 
 		// POST: api/Transaction/add
 		[HttpPost, Route("add")]
-		public IActionResult AddTransaction([FromBody] Transaction transaction) {
+		public async Task<IActionResult> AddTransaction([FromBody] Transaction transaction) {
 			if (!ModelState.IsValid) return BadRequest(ModelState);
-			transactionService.SaveTransaction(transaction);	
+			await transactionService.SaveTransactionAsync(transaction);	
 			return Ok(new {msg = "Transaction successfully added."});
 		}
 	}
