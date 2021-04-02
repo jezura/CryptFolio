@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace ReactAPI.Models.Auth {
-	public abstract class UserBase {
+	public abstract class UserBase : EntityBase {
 		[Required, MaxLength(30), MinLength(3)]
 		public string Username { get; set; }
 		

@@ -4,12 +4,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ReactAPI.Models
 {
-    public class HistoryPrice
+    public class HistoryPrice : EntityBase
     {
-        [Key]
-        [Column("id")]
-        public int Id { get; set; }
-        
         [Required, Column("crypto_id")]
         public virtual Crypto Crypto { get; set; }
         
