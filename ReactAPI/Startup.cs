@@ -45,6 +45,7 @@ namespace ReactAPI {
             services.AddTransient<ITokenService, TokenService>();
             services.AddTransient<UserService>();
             services.AddTransient<TransactionService>();
+            services.AddTransient<PortfolioService>();
             services.AddTransient<CryptoService>();
             services.AddTransient<HistoryPriceService>();
             

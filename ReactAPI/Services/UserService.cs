@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,11 @@ namespace ReactAPI.Services {
 		
 		public UserService(CryptoDbContext dbContext) {
 			_dbContext = dbContext;
+		}
+		
+		public async Task<List<User>> GetAllUsersAsync()
+		{
+			return await _dbContext.Users.ToListAsync();
 		}
 
 		public async Task<bool> VerifyEmailAsync(string email) {

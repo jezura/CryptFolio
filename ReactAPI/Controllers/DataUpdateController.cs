@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using ReactAPI.Helper;
 using ReactAPI.Models;
+using ReactAPI.Models.Auth;
 using ReactAPI.Services;
 using ReactAPI.Utils;
 
@@ -15,17 +16,24 @@ namespace ReactAPI.Controllers
     [ApiController]
     public class DataUpdateController : Controller
     {
-        private CoingeckoAPIConsumer _coingeckoApiConsumer = new CoingeckoAPIConsumer();
-        private HttpClient _client;
-        private readonly CryptoService cryptoService;
-        private readonly HistoryPriceService historyPriceService;
         private const int DaysHistory = 30;
         private static readonly string[] supportedCryptos = SupportedCryptos.GetSupportedCryptos();
-        
-        public DataUpdateController(CryptoService cryptoService, HistoryPriceService historyPriceService)
+        private readonly CryptoService cryptoService;
+        private readonly HistoryPriceService historyPriceService;
+        private readonly UserService userService;
+        private readonly TransactionService transactionService;
+        private readonly PortfolioService portfolioService;
+        private HttpClient _client;
+        private CoingeckoAPIConsumer _coingeckoApiConsumer = new CoingeckoAPIConsumer();
+
+        public DataUpdateController(CryptoService cryptoService, HistoryPriceService historyPriceService,
+            UserService userService, TransactionService transactionService, PortfolioService portfolioService)
         {
             this.cryptoService = cryptoService;
             this.historyPriceService = historyPriceService;
+            this.userService = userService;
+            this.transactionService = transactionService;
+            this.portfolioService = portfolioService;
             _client = _coingeckoApiConsumer.Initial();
         }
 
@@ -34,8 +42,9 @@ namespace ReactAPI.Controllers
         [HttpGet("Cryptos")]
         public async Task<Boolean> LoadActualPrices()
         {
-            HttpResponseMessage response = await _client.GetAsync("coins/markets?vs_currency=usd&order=market_cap_desc&" +
-                                                                  "per_page=200&page=1&sparkline=false&price_change_percentage=24h");
+            HttpResponseMessage response = await _client.GetAsync(
+                "coins/markets?vs_currency=usd&order=market_cap_desc&" +
+                "per_page=200&page=1&sparkline=false&price_change_percentage=24h");
 
             if (response.IsSuccessStatusCode)
             {
@@ -44,9 +53,10 @@ namespace ReactAPI.Controllers
                 await UpdateAllCryptos(jsonArray);
                 return true;
             }
+
             return false;
         }
-        
+
         // GET: api/DataUpdate/HistoryPrices
         // Method updates all HistoryPrice entity in database
         [HttpGet("HistoryPrices")]
@@ -55,23 +65,79 @@ namespace ReactAPI.Controllers
             for (int i = 0; i < 100; i++)
             {
                 // after every 25th crypto wait 45 sec
-                if (((i + 1) % 25 == 0) && (i+1) < 100)
+                if (((i + 1) % 25 == 0) && (i + 1) < 100)
                 {
                     Console.WriteLine("Čekám 45 000 ms / 45 sec...");
                     await Task.Delay(45000);
                 }
+
                 // after every crypto wait 200 ms
                 Console.WriteLine("Čekám 200 ms...");
                 await Task.Delay(200);
-                
+
                 // UPDATE
-                await UpdatePriceHistory(supportedCryptos[i]); 
+                await UpdatePriceHistory(supportedCryptos[i]);
             }
 
             return true;
         }
-        
-        
+
+        // GET: api/DataUpdate/Portfolios
+        // Method calculate new portfolio status record (mainly current value and calculation date) for each user
+        [HttpGet("Portfolios")]
+        public async Task<Boolean> CalculateAllPortfolioStatus()
+        {
+            // list of all registered users
+            List<User> allUsers = await userService.GetAllUsersAsync();
+
+            // for each user >> calculate actual portfolio stat using transactions (crypto, amount) and actual crypto prices
+            foreach (var user in allUsers)
+            {
+                // create new portfolio status
+                Portfolio portfolioStatus = new Portfolio();
+                float amount = 0;
+                
+                // get all users transactions
+                List<Transaction> userTransactions = await transactionService.GetAllTransactionsByUserAsync(user);
+                List<string> cryptoIds = new List<string>();
+                
+                // get list of all user transacted cryptoIds (list of cryptos with which the user traded)
+                foreach (var userTransaction in userTransactions)
+                {
+                    if(!cryptoIds.Contains(userTransaction.CryptoId))
+                    {
+                        cryptoIds.Add(userTransaction.CryptoId);
+                    }
+                }
+
+                // for each user traded crypto get crypto transactions and calculate actual price value
+                foreach (var cryptoId in cryptoIds)
+                {
+                    float cryptoActualPrice = cryptoService.GetCryptoByCryptoIdAsync(cryptoId).Result.CurrentPrice;
+                    List<Transaction> cryptoTransactions = userTransactions.FindAll(t => t.CryptoId == cryptoId);
+                    foreach (var ct in cryptoTransactions)
+                    {
+                        if (ct.Action.Equals("Buy"))
+                        {
+                            amount += (ct.Amount * cryptoActualPrice);
+                        }
+                        else
+                        {
+                            amount -= (ct.Amount * cryptoActualPrice);
+                        }
+                    }
+                }
+
+                portfolioStatus.User = user;
+                portfolioStatus.CalculationDate = DateTime.Now;
+                portfolioStatus.TotalValue = amount;
+                
+                // COMMIT TO DB
+                await portfolioService.SavePortfolioStatusAsync(portfolioStatus);
+            }
+            return true;
+        }
+
         // Method update all supported Crypto entity (see in 'supportedCryptos' array) in local database
         // by newest received data from COINGECKO API
         public async Task UpdateAllCryptos(JArray jsonArray)
@@ -84,15 +150,16 @@ namespace ReactAPI.Controllers
                     if (jsonObject["id"].ToString().Equals(supportedCrypto))
                     {
                         Crypto updatedCrypto = await cryptoService.GetCryptoByCryptoIdAsync(supportedCrypto);
-                        
+
                         // ONLY FOR FIRST INITIAL UPDATE - IT UPDATES ALL ATTRIBUTES
                         // UpdateCryptosAllData(updatedCrypto, jsonObject);
-                        
+
                         // UPDATE variable attributes
                         updatedCrypto.CurrentPrice = float.Parse(jsonObject["current_price"].ToString());
                         updatedCrypto.MarketCapRank = (int) jsonObject["market_cap_rank"];
                         updatedCrypto.PriceChange24H = float.Parse(jsonObject["price_change_24h"].ToString());
-                        updatedCrypto.PriceChangePercentage24H = float.Parse(jsonObject["price_change_percentage_24h"].ToString());
+                        updatedCrypto.PriceChangePercentage24H =
+                            float.Parse(jsonObject["price_change_percentage_24h"].ToString());
                         updatedCrypto.LastUpdated = DateTime.Parse(jsonObject["last_updated"].ToString());
 
                         // COMMIT TO DB
@@ -113,15 +180,18 @@ namespace ReactAPI.Controllers
 
         public async Task UpdatePriceHistory(string cryptoId)
         {
-            HttpResponseMessage response = await _client.GetAsync("coins/" + cryptoId + "/market_chart?vs_currency=usd&days=30&interval=hourly");
+            HttpResponseMessage response =
+                await _client.GetAsync("coins/" + cryptoId + "/market_chart?vs_currency=usd&days=30&interval=hourly");
+            
             Console.WriteLine(response.IsSuccessStatusCode);
             Console.WriteLine(response.StatusCode);
+            
             if (response.IsSuccessStatusCode)
             {
                 var results = response.Content.ReadAsStringAsync().Result;
                 JObject jsonObject = JObject.Parse(results);
-                JArray jsonArray = (JArray)jsonObject["prices"];
-                
+                JArray jsonArray = (JArray) jsonObject["prices"];
+
                 if (jsonArray.Count > 0)
                 {
                     // get DateTime of newest HistoryPrice record
@@ -137,13 +207,17 @@ namespace ReactAPI.Controllers
                     }
 
                     // delete all HistoryPrice older than 30 days
-                    List<HistoryPrice> entity = await historyPriceService.GetAllHistoryPricesForCryptoIdOlderThanXDaysAsync(cryptoId, timeLast, DaysHistory);
+                    List<HistoryPrice> entity =
+                        await historyPriceService.GetAllHistoryPricesForCryptoIdOlderThanXDaysAsync(cryptoId, timeLast,
+                            DaysHistory);
                     historyPriceService.RemoveRange(entity);
 
                     // for all values from given jsonArray which are newest than newest HistoryPrice i our local DB, create and save new entity to database
-                   for (int i = 0; i < jsonArray.Count; i++)
+                    for (int i = 0; i < jsonArray.Count; i++)
                     {
-                        DateTime dateTime = UnixTimestampConverter.UnixTimeStampToDateTime(Double.Parse(jsonArray[i][0].ToString().Substring(0,10)));
+                        DateTime dateTime =
+                            UnixTimestampConverter.UnixTimeStampToDateTime(
+                                Double.Parse(jsonArray[i][0].ToString().Substring(0, 10)));
                         if (dateTime > timeLast)
                         {
                             HistoryPrice historyPrice = new HistoryPrice();
@@ -154,6 +228,7 @@ namespace ReactAPI.Controllers
                         }
                     }
                 }
+
                 // COMMIT O DB
                 await historyPriceService.SaveChangesAsync();
             }

@@ -28,7 +28,7 @@ namespace ReactAPI.Controllers
             return await cryptoService.GetAllCryptosAsync();
         }
         
-        // GET: api/Crypto/bitcoin
+        // GET: api/Crypto/{cryptoId}
         [HttpGet("{cryptoId}")]
         public async Task<ActionResult<Crypto>> GetCryptoByCryptoId(string cryptoId)
         {

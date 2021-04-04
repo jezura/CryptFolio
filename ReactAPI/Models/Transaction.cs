@@ -8,7 +8,6 @@ namespace ReactAPI.Models
 {
     public class Transaction : EntityBase
     {
-        [Required]
         public int UserId { get; set; }
 
         [JsonIgnore]

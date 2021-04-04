@@ -23,6 +23,7 @@ namespace ReactAPI.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnName("id")
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -141,6 +142,35 @@ namespace ReactAPI.Migrations
                     b.ToTable("HistoryPrices");
                 });
 
+            modelBuilder.Entity("ReactAPI.Models.Portfolio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnName("id")
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<DateTime>("CalculationDate")
+                        .HasColumnName("calculation_date")
+                        .HasColumnType("DateTime");
+
+                    b.Property<float>("TotalValue")
+                        .HasColumnName("total_value")
+                        .HasColumnType("real");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Portfolios");
+                });
+
             modelBuilder.Entity("ReactAPI.Models.Transaction", b =>
                 {
                     b.Property<int>("Id")
@@ -190,6 +220,15 @@ namespace ReactAPI.Migrations
                     b.HasOne("ReactAPI.Models.Crypto", "Crypto")
                         .WithMany()
                         .HasForeignKey("CryptoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ReactAPI.Models.Portfolio", b =>
+                {
+                    b.HasOne("ReactAPI.Models.Auth.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

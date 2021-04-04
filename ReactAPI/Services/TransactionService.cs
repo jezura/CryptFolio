@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using ReactAPI.Models;
+using ReactAPI.Models.Auth;
 
 namespace ReactAPI.Services {
 	public class TransactionService {
@@ -18,9 +20,14 @@ namespace ReactAPI.Services {
 			return await _dbContext.Transactions.ToListAsync();
 		}
 		
-		public async Task<List<Transaction>> GetAllTransactionsByUserIdAsync(int userId)
+		public async Task<List<Transaction>> GetAllTransactionsByUserAsync(User user)
 		{
-			return await _dbContext.Transactions.Where(t => t.UserId == userId).ToListAsync();
+			return await _dbContext.Transactions.Where(t => t.UserId == user.Id).ToListAsync();
+		}
+		
+		public bool VerifyTransactionDate(DateTime transactionDate) {
+			DateTime nowDate = DateTime.Now.AddHours(1);
+			return (transactionDate > nowDate.AddDays(-30));
 		}
 
 		public async Task SaveTransactionAsync(Transaction transaction)
