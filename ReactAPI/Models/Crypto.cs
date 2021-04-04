@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace ReactAPI.Models
 {
@@ -37,5 +39,8 @@ namespace ReactAPI.Models
         [DataType(DataType.DateTime)]
         [Column("last_updated", TypeName = "DateTime")]
         public DateTime LastUpdated { get; set; }
+        
+        [JsonIgnore]
+        public ICollection<UserFavoriteCrypto> UserFavoriteCryptos { get; set; }
     }
 }

@@ -215,6 +215,21 @@ namespace ReactAPI.Migrations
                     b.ToTable("Transactions");
                 });
 
+            modelBuilder.Entity("ReactAPI.Models.UserFavoriteCrypto", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CryptoId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "CryptoId");
+
+                    b.HasIndex("CryptoId");
+
+                    b.ToTable("UserFavoriteCryptos");
+                });
+
             modelBuilder.Entity("ReactAPI.Models.HistoryPrice", b =>
                 {
                     b.HasOne("ReactAPI.Models.Crypto", "Crypto")
@@ -243,6 +258,21 @@ namespace ReactAPI.Migrations
 
                     b.HasOne("ReactAPI.Models.Auth.User", "User")
                         .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ReactAPI.Models.UserFavoriteCrypto", b =>
+                {
+                    b.HasOne("ReactAPI.Models.Crypto", "Crypto")
+                        .WithMany("UserFavoriteCryptos")
+                        .HasForeignKey("CryptoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ReactAPI.Models.Auth.User", "User")
+                        .WithMany("UserFavoriteCryptos")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

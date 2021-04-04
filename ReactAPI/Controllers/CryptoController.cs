@@ -14,10 +14,14 @@ namespace ReactAPI.Controllers
     public class CryptoController : ControllerBase
     {
         private readonly CryptoService cryptoService;
+        private readonly FavoriteCryptoService favoriteCryptoService;
+        private readonly UserService userService;
         
-        public CryptoController(CryptoService cryptoService)
+        public CryptoController(CryptoService cryptoService, FavoriteCryptoService favoriteCryptoService, UserService userService)
         {
             this.cryptoService = cryptoService;
+            this.favoriteCryptoService = favoriteCryptoService;
+            this.userService = userService;
         }
         
         
@@ -26,6 +30,34 @@ namespace ReactAPI.Controllers
         public async Task<ActionResult<IEnumerable<Crypto>>> GetAllCryptos()
         {
             return await cryptoService.GetAllCryptosAsync();
+        }
+        
+        // GET: api/Crypto/withFavorites
+        [Authorize]
+        [HttpGet("withFavorites")]
+        public async Task<ActionResult<IEnumerable<CryptoWithFavorite>>> GetAllCryptosAndFavorites()
+        {
+            var user = await userService.GetUserByUsernameAsync(HttpContext.User.Identity?.Name);
+            List<Crypto> cryptos = await cryptoService.GetAllCryptosAsync();
+            List<CryptoWithFavorite> cryptoWithFavoriteList = new List<CryptoWithFavorite>();
+            
+            List<UserFavoriteCrypto> userFavoriteCryptos =
+                await favoriteCryptoService.GetUserFavoriteCryptosByUserAsync(user);
+
+            foreach (var crypto in cryptos)
+            {
+                bool isFavorite = false;
+                foreach (var ufc in userFavoriteCryptos)
+                {
+                    if (ufc.CryptoId.Equals(crypto.Id))
+                    {
+                        isFavorite = true;
+                    }
+                }
+                CryptoWithFavorite cws = new CryptoWithFavorite(crypto, isFavorite);
+                cryptoWithFavoriteList.Add(cws);
+            }
+            return cryptoWithFavoriteList;
         }
         
         // GET: api/Crypto/{cryptoId}

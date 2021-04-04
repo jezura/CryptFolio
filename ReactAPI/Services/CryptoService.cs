@@ -16,7 +16,7 @@ namespace ReactAPI.Services {
 		{
 			return await _dbContext.Cryptos.ToListAsync();
 		}
-		
+
 		public async Task<Crypto> GetCryptoByCryptoIdAsync(string cryptoId)
 		{
 			return await _dbContext.Cryptos.FirstOrDefaultAsync(c => c.Id == cryptoId);
