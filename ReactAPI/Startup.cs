@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
@@ -48,9 +49,20 @@ namespace ReactAPI {
             services.AddTransient<CryptoService>();
             services.AddTransient<HistoryPriceService>();
 
-            services.AddDbContext<CryptoDbContext>(options =>
-                options.UseSqlServer(conf.GetConnectionString("DevConnection")));
+            /*services.AddDbContext<CryptoDbContext>(options =>
+                options.UseSqlServer(conf.GetConnectionString("ProdConnection")));*/
 
+            if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production")
+            {
+                services.AddDbContext<CryptoDbContext>(options =>
+                    options.UseSqlServer(conf.GetConnectionString("ProdConnection")));
+            }
+            else
+            {
+                services.AddDbContext<CryptoDbContext>(options =>
+                    options.UseSqlServer(conf.GetConnectionString("DevConnection")));
+            }
+            
             services.AddMemoryCache();
 
             // In production, the React files will be served from this directory
