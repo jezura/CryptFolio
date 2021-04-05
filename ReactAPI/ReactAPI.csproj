@@ -2,10 +2,10 @@
 
     <PropertyGroup>
         <TargetFramework>net5.0</TargetFramework>
-        <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+        <!--<TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
         <TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
         <IsPackable>false</IsPackable>
-        <!--<SpaRoot>ClientApp\</SpaRoot>
+        <SpaRoot>ClientApp\</SpaRoot>
         <DefaultItemExcludes>$(DefaultItemExcludes);$(SpaRoot)node_modules\**</DefaultItemExcludes>-->
     </PropertyGroup>
 
@@ -22,13 +22,13 @@
         <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="6.0.0-preview.2.21154.6" />        
     </ItemGroup>
 
-    <ItemGroup>
+    <!--<ItemGroup>
       <_ContentIncludedByDefault Remove="ClientApp\package-lock.json" />
       <_ContentIncludedByDefault Remove="ClientApp\package.json" />
       <_ContentIncludedByDefault Remove="ClientApp\public\manifest.json" />
     </ItemGroup>
 
-    <!--<ItemGroup>
+    <ItemGroup>
          Don't publish the SPA source files, but do show them in the project files list
         <Content Remove="$(SpaRoot)**" />
         <None Remove="$(SpaRoot)**" />

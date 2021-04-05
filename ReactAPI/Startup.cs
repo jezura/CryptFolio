@@ -69,7 +69,7 @@ namespace ReactAPI {
             }
 
             app.UseHttpsRedirection();
-            app.UseStaticFiles();
+            //app.UseStaticFiles();
             //app.UseSpaStaticFiles();
 
             app.UseRouting();
@@ -82,14 +82,6 @@ namespace ReactAPI {
                     name: "default",
                     pattern: "{controller}/{action=Index}/{id?}");
             });
-
-            // app.UseSpa(spa => {
-            //     spa.Options.SourcePath = "ClientApp";
-            //
-            //     if (env.IsDevelopment()) {
-            //         spa.UseReactDevelopmentServer(npmScript: "start");
-            //     }
-            // });
         }
     }
 }
