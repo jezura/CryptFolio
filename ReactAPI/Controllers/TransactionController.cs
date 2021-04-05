@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using ReactAPI.Models;
 using ReactAPI.Models.Auth;
 using ReactAPI.Services;
@@ -16,11 +17,14 @@ namespace ReactAPI.Controllers {
 		private readonly TransactionService transactionService;
 		private readonly PortfolioService portfolioService;
 		private readonly UserService userService;
+		private readonly FavoriteCryptoService favoriteCryptoService;
 
-		public TransactionController(TransactionService transactionService, PortfolioService portfolioService, UserService userService) {
+		public TransactionController(TransactionService transactionService, PortfolioService portfolioService, 
+			UserService userService, FavoriteCryptoService favoriteCryptoService) {
 			this.transactionService = transactionService;
 			this.portfolioService = portfolioService;
 			this.userService = userService;
+			this.favoriteCryptoService = favoriteCryptoService;
 		}
 		
 		// GET: api/Transaction/all
@@ -46,15 +50,32 @@ namespace ReactAPI.Controllers {
 		[HttpPost] 
 		[Route("add")]
 		public async Task<IActionResult> AddTransaction([FromBody] Transaction transaction) {
-			if(! transactionService.VerifyTransactionDate(transaction.Date)) ModelState.AddModelError("Date", "Transaction date can be maximum 30 days old!");
+			if(!transactionService.VerifyTransactionDate(transaction.Date)) ModelState.AddModelError("Date", "Transaction date can be present or maximum 30 days old!");
 			if (!ModelState.IsValid) 
 				return BadRequest(ModelState);
 			
 			var user = await userService.GetUserByUsernameAsync(HttpContext.User.Identity?.Name);
 			transaction.User = user;
-			
+
+			// save transaction
 			await transactionService.SaveTransactionAsync(transaction);
+			
+			// update history portfolio statuses
 			await portfolioService.UpdatePortfolioStatusesHistory(transaction);
+			
+			// add crypto from transaction to user favorites (if is not already added)
+			UserFavoriteCrypto userFavoriteCrypto = new UserFavoriteCrypto();
+			userFavoriteCrypto.User = user;
+			userFavoriteCrypto.CryptoId = transaction.CryptoId;
+			try
+			{
+				await favoriteCryptoService.SaveUserFavoriteCryptoAsync(userFavoriteCrypto);
+			}
+			catch (DbUpdateException)
+			{
+				Console.WriteLine("Duplicity - not adding");
+			}
+			
 			return Ok(new {msg = "Transaction successfully added."});
 		}
 	}

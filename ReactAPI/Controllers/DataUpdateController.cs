@@ -123,7 +123,7 @@ namespace ReactAPI.Controllers
                         }
                         else
                         {
-                            amount -= (ct.Amount * cryptoActualPrice);
+                            amount -= (ct.Amount * ct.PriceAtDatePerCoin);
                         }
                     }
                 }

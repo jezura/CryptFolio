@@ -51,7 +51,7 @@ namespace ReactAPI.Services {
 				}
 				else
 				{
-					portfolioStatus.TotalValue -= (transaction.Amount * nearestPrice.Price);
+					portfolioStatus.TotalValue -= (transaction.Amount * transaction.PriceAtDatePerCoin);
 				}
 
 				// COMMIT TO DB

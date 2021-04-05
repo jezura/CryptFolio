@@ -27,7 +27,7 @@ namespace ReactAPI.Services {
 		
 		public bool VerifyTransactionDate(DateTime transactionDate) {
 			DateTime nowDate = DateTime.Now.AddHours(1);
-			return (transactionDate > nowDate.AddDays(-30));
+			return ((transactionDate > nowDate.AddDays(-30)) && (transactionDate < nowDate.AddMinutes(-50)));
 		}
 
 		public async Task SaveTransactionAsync(Transaction transaction)

@@ -41,7 +41,8 @@ namespace ReactAPI.Controllers {
 			
 		}
 		
-		[HttpPost, Authorize]
+		[Authorize]
+		[HttpPost]
 		[Route("revoke")]
 		public async Task<IActionResult> Revoke() {
 			if (User.Identity == null) return Problem(statusCode: 500, instance: User.ToString(), detail: "User.Identity is null");
