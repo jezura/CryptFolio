@@ -53,10 +53,33 @@ namespace ReactAPI.Services {
 				{
 					portfolioStatus.TotalValue -= (transaction.Amount * transaction.PriceAtDatePerCoin);
 				}
-
-				// COMMIT TO DB
-				await _dbContext.SaveChangesAsync();
 			}
+			// COMMIT TO DB
+			await _dbContext.SaveChangesAsync();
+		}
+		
+		public async Task CreateNewUserPortfolio30DaysHistory(User user)
+		{
+			DateTime now = DateTime.Now;
+			DateTime nowHours = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0);
+			int hours = 30 * 24;
+
+
+			for (int i = 0; i <= hours; i += 4)
+			{
+				Portfolio p = new Portfolio();
+				p.User = user;
+				p.CalculationDate = nowHours.AddHours(-i);
+				p.TotalValue = 0;
+				await SavePortfolioStatusAsync(p);
+			}
+		}
+		
+		public async Task<bool> HasUserPortfolioHistory(User user)
+		{
+			var count = await _dbContext.Portfolios
+				.CountAsync(p => p.UserId == user.Id);
+			return count > 0;
 		}
 		
 		public async Task SavePortfolioStatusAsync(Portfolio portfolio)

@@ -45,7 +45,7 @@ namespace ReactAPI.Controllers {
 			if(! await userService.VerifyEmailAsync(userReg.Email)) ModelState.AddModelError("Email", "User with same email already exists!");
 			if(! await userService.VerifyUsernameAsync(userReg.Username)) ModelState.AddModelError("Username", "User with same username already exists!");
 			if (!ModelState.IsValid) return BadRequest(ModelState);
-			await userService.RegisterUserAsync(userReg);	
+			await userService.RegisterUserAsync(userReg);
 			return Ok(new {msg = "User successfully registered."});
 		}
 

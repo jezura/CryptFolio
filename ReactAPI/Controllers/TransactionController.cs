@@ -56,6 +56,12 @@ namespace ReactAPI.Controllers {
 			
 			var user = await userService.GetUserByUsernameAsync(HttpContext.User.Identity?.Name);
 			transaction.User = user;
+			
+			// create new 30 days portfolio history (with 0 total amounts) for new user, if it is his 1st transaction
+			if (! await portfolioService.HasUserPortfolioHistory(user))
+			{
+				await portfolioService.CreateNewUserPortfolio30DaysHistory(user);
+			}
 
 			// save transaction
 			await transactionService.SaveTransactionAsync(transaction);
