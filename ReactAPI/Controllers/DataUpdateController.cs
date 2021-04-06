@@ -152,7 +152,7 @@ namespace ReactAPI.Controllers
                         Crypto updatedCrypto = await cryptoService.GetCryptoByCryptoIdAsync(supportedCrypto);
 
                         // ONLY FOR FIRST INITIAL UPDATE - IT UPDATES ALL ATTRIBUTES
-                        // UpdateCryptosAllData(updatedCrypto, jsonObject);
+                        UpdateCryptosAllData(updatedCrypto, jsonObject);
 
                         // UPDATE variable attributes
                         updatedCrypto.CurrentPrice = float.Parse(jsonObject["current_price"].ToString());
