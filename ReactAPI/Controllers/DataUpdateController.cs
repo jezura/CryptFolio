@@ -113,13 +113,13 @@ namespace ReactAPI.Controllers
                 // for each user traded crypto get crypto transactions and calculate actual price value
                 foreach (var cryptoId in cryptoIds)
                 {
-                    float cryptoActualPrice = cryptoService.GetCryptoByCryptoIdAsync(cryptoId).Result.CurrentPrice;
+                    double cryptoActualPrice = cryptoService.GetCryptoByCryptoIdAsync(cryptoId).Result.CurrentPrice;
                     List<Transaction> cryptoTransactions = userTransactions.FindAll(t => t.CryptoId == cryptoId);
                     foreach (var ct in cryptoTransactions)
                     {
                         if (ct.Action.Equals("Buy"))
                         {
-                            amount += (ct.Amount * cryptoActualPrice);
+                            amount += (ct.Amount * (float) cryptoActualPrice);
                         }
                         else
                         {
@@ -152,15 +152,33 @@ namespace ReactAPI.Controllers
                         Crypto updatedCrypto = await cryptoService.GetCryptoByCryptoIdAsync(supportedCrypto);
 
                         // ONLY FOR FIRST INITIAL UPDATE - IT UPDATES ALL ATTRIBUTES
-                        UpdateCryptosAllData(updatedCrypto, jsonObject);
+                        // UpdateCryptosAllData(updatedCrypto, jsonObject);
 
                         // UPDATE variable attributes
-                        updatedCrypto.CurrentPrice = float.Parse(jsonObject["current_price"].ToString());
+                        updatedCrypto.CurrentPrice = (double) (jsonObject["current_price"]);
                         updatedCrypto.MarketCapRank = (int) jsonObject["market_cap_rank"];
-                        updatedCrypto.PriceChange24H = float.Parse(jsonObject["price_change_24h"].ToString());
-                        updatedCrypto.PriceChangePercentage24H =
-                            float.Parse(jsonObject["price_change_percentage_24h"].ToString());
-                        updatedCrypto.LastUpdated = DateTime.Parse(jsonObject["last_updated"].ToString());
+                        updatedCrypto.PriceChange24H = (double) (jsonObject["price_change_24h"]);
+                        updatedCrypto.PriceChangePercentage24H = (double) (jsonObject["price_change_percentage_24h"]);
+                        updatedCrypto.MarketCap = (long) jsonObject["market_cap"];
+                        updatedCrypto.LastUpdated = DateTime.Parse(jsonObject["last_updated"].ToString()).AddHours(2);
+                        
+                        if (jsonObject["circulating_supply"].Type != JTokenType.Null)
+                        {
+                            updatedCrypto.CirculatingSupply = (double) jsonObject["circulating_supply"];
+                        }
+                        else
+                        {
+                            updatedCrypto.CirculatingSupply = 0;
+                        }
+
+                        if (jsonObject["total_supply"].Type != JTokenType.Null)
+                        {
+                            updatedCrypto.TotalSupply = (double) jsonObject["total_supply"];
+                        }
+                        else
+                        {
+                            updatedCrypto.TotalSupply = 0;
+                        }
 
                         // COMMIT TO DB
                         await cryptoService.SaveChangesAsync();
@@ -169,10 +187,10 @@ namespace ReactAPI.Controllers
             }
         }
 
-        // IT UPDATES ALL Crypto ATTRIBUTES - ONLY FOR FIRST INITIAL UPDATE
+        // IT UPDATES ALSO STATIC Crypto ATTRIBUTES - ONLY FOR FIRST INITIAL CREATE
         private static void UpdateCryptosAllData(Crypto updatedCrypto, JObject jsonObject)
         {
-            updatedCrypto.Ath = float.Parse(jsonObject["ath"].ToString());
+            updatedCrypto.Ath = (double) (jsonObject["ath"]);
             updatedCrypto.Image = (string) jsonObject["image"];
             updatedCrypto.Name = (string) jsonObject["name"];
             updatedCrypto.Symbol = (string) jsonObject["symbol"];

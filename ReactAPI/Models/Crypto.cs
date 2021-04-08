@@ -25,16 +25,25 @@ namespace ReactAPI.Models
         public string Symbol { get; set; }
         
         [Column("price_change_24h")]
-        public float PriceChange24H { get; set; }
+        public double PriceChange24H { get; set; }
         
         [Column("price_change_percentage_24h")]
-        public float PriceChangePercentage24H { get; set; }
+        public double PriceChangePercentage24H { get; set; }
         
         [Column("ath")]
-        public float Ath { get; set; }
+        public double Ath { get; set; }
         
         [Column("current_price")]
-        public float CurrentPrice { get; set; }
+        public double CurrentPrice { get; set; }
+        
+        [Column("market_cap")]
+        public long MarketCap { get; set; }
+        
+        [Column("circulating_supply")]
+        public double CirculatingSupply { get; set; }
+        
+        [Column("total_supply")]
+        public double TotalSupply { get; set; }
         
         [DataType(DataType.DateTime)]
         [Column("last_updated", TypeName = "DateTime")]

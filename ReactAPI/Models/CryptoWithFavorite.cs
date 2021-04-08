@@ -14,6 +14,9 @@ namespace ReactAPI.Models
             this.CurrentPrice = crypto.CurrentPrice;
             this.LastUpdated = crypto.LastUpdated;
             this.MarketCapRank = crypto.MarketCapRank;
+            this.MarketCap = crypto.MarketCap;
+            this.CirculatingSupply = crypto.CirculatingSupply;
+            this.TotalSupply = crypto.TotalSupply;
             this.PriceChange24H = crypto.PriceChange24H;
             this.PriceChangePercentage24H = crypto.PriceChangePercentage24H;
             this.Ath = crypto.Ath;

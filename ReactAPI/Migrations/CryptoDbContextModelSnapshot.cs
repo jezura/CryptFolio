@@ -71,13 +71,17 @@ namespace ReactAPI.Migrations
                         .HasColumnName("id")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<float>("Ath")
+                    b.Property<double>("Ath")
                         .HasColumnName("ath")
-                        .HasColumnType("real");
+                        .HasColumnType("float");
 
-                    b.Property<float>("CurrentPrice")
+                    b.Property<double>("CirculatingSupply")
+                        .HasColumnName("circulating_supply")
+                        .HasColumnType("float");
+
+                    b.Property<double>("CurrentPrice")
                         .HasColumnName("current_price")
-                        .HasColumnType("real");
+                        .HasColumnType("float");
 
                     b.Property<string>("Image")
                         .HasColumnName("image")
@@ -87,6 +91,10 @@ namespace ReactAPI.Migrations
                         .HasColumnName("last_updated")
                         .HasColumnType("DateTime");
 
+                    b.Property<long>("MarketCap")
+                        .HasColumnName("market_cap")
+                        .HasColumnType("bigint");
+
                     b.Property<int>("MarketCapRank")
                         .HasColumnName("market_cap_rank")
                         .HasColumnType("int");
@@ -95,17 +103,21 @@ namespace ReactAPI.Migrations
                         .HasColumnName("name")
                         .HasColumnType("nvarchar(30)");
 
-                    b.Property<float>("PriceChange24H")
+                    b.Property<double>("PriceChange24H")
                         .HasColumnName("price_change_24h")
-                        .HasColumnType("real");
+                        .HasColumnType("float");
 
-                    b.Property<float>("PriceChangePercentage24H")
+                    b.Property<double>("PriceChangePercentage24H")
                         .HasColumnName("price_change_percentage_24h")
-                        .HasColumnType("real");
+                        .HasColumnType("float");
 
                     b.Property<string>("Symbol")
                         .HasColumnName("symbol")
                         .HasColumnType("nvarchar(10)");
+
+                    b.Property<double>("TotalSupply")
+                        .HasColumnName("total_supply")
+                        .HasColumnType("float");
 
                     b.HasKey("Id");
 
