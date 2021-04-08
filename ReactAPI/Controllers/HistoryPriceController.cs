@@ -17,10 +17,12 @@ namespace ReactAPI.Controllers {
 		private readonly HistoryPriceService historyPriceService;
 		private static readonly string[] supportedCryptos = SupportedCryptos.GetSupportedCryptos();
 		private IMemoryCache _memoryCache;
+		private readonly DataCachingService dataCachingService;
 
-		public HistoryPriceController(HistoryPriceService historyPriceService, IMemoryCache memoryCache) {
+		public HistoryPriceController(HistoryPriceService historyPriceService, IMemoryCache memoryCache, DataCachingService dataCachingService) {
 			this.historyPriceService = historyPriceService;
 			_memoryCache = memoryCache;
+			this.dataCachingService = dataCachingService;
 		}
 
 		// GET: api/HistoryPrice/bitcoin
@@ -74,33 +76,19 @@ namespace ReactAPI.Controllers {
 		[HttpGet("all")]
 		public async Task<ActionResult<IEnumerable<GraphUnix>>> GetGraphUnixForAllCryptos()
 		{
-			bool isCached = _memoryCache.TryGetValue("CachedGraphData", out List<GraphUnix> graphUnixList);
+			bool isCached = _memoryCache.TryGetValue("HistoryGraphUnix", out List<GraphUnix> graphUnixList);
 			if (!isCached)
 			{
-				graphUnixList = new List<GraphUnix>();
-				foreach (var supportedCrypto in supportedCryptos)
+				await dataCachingService.UpdateCachedHistoryGraphUnix();
+				
+				if (_memoryCache.TryGetValue("HistoryGraphUnix", out List<GraphUnix> graphUnixListCached))
 				{
-					List<HistoryPrice> historyPrices =
-						await historyPriceService
-							.GetAllHistoryPricesForCryptoIdOrderByCaptureDateAsync(supportedCrypto);
-			
-					GraphUnix graphUnix = new GraphUnix();
-			
-					double[][] prices = new double[historyPrices.Count][];
-			
-					for (int i = 0; i < historyPrices.Count; i++)
-					{
-						prices[i] = new double[2];
-						prices[i][0] = historyPrices[i].Price;
-						prices[i][1] = UnixTimestampConverter.DateTimeToUnixTimeStamp(historyPrices[i].CaptureDate);
-					}
-
-					graphUnix.CryptoId = supportedCrypto;
-					graphUnix.Prices = prices;
-					graphUnixList.Add(graphUnix);
+					return graphUnixListCached;
 				}
-				var cacheEntryOptions = new MemoryCacheEntryOptions().SetSlidingExpiration(TimeSpan.FromHours(1));
-				_memoryCache.Set("CachedGraphData", graphUnixList, cacheEntryOptions);
+				else
+				{
+					return StatusCode(500);
+				}
 			}
 			return graphUnixList;
 		}
@@ -109,29 +97,21 @@ namespace ReactAPI.Controllers {
 		[HttpGet("datetime/all")]
 		public async Task<ActionResult<IEnumerable<GraphDateTime>>> GetGraphDateTimeForAllCryptos()
 		{
-			List<GraphDateTime> graphDateTimeList = new List<GraphDateTime>();
-			
-			foreach (var supportedCrypto in supportedCryptos)
+			bool isCached = _memoryCache.TryGetValue("HistoryGraphDatetime", out List<GraphDateTime> graphDatetimeList);
+			if (!isCached)
 			{
-				List<HistoryPrice> historyPrices =
-					await historyPriceService.GetAllHistoryPricesForCryptoIdOrderByCaptureDateAsync(supportedCrypto);
+				await dataCachingService.UpdateCachedHistoryGraphDatetime();
 				
-				GraphDateTime graphDateTime = new GraphDateTime();
-			
-				float[] prices = new float[historyPrices.Count()];
-				DateTime[] dateTimes = new DateTime[historyPrices.Count()];
-
-				for (int i = 0; i < historyPrices.Count; i++)
+				if (_memoryCache.TryGetValue("HistoryGraphDatetime", out List<GraphDateTime> graphDatetimeListCached))
 				{
-					prices[i] = historyPrices[i].Price;
-					dateTimes[i] = historyPrices[i].CaptureDate;
+					return graphDatetimeListCached;
 				}
-				graphDateTime.CryptoId = supportedCrypto;
-				graphDateTime.Prices = prices;
-				graphDateTime.DateTimes = dateTimes;
-				graphDateTimeList.Add(graphDateTime);
+				else
+				{
+					return StatusCode(500);
+				}
 			}
-			return graphDateTimeList;
+			return graphDatetimeList;
 		}
 	}
 }
