@@ -17,7 +17,7 @@ namespace ReactAPI.Services {
 		
 		public async Task<List<Portfolio>> GetAllPortfolioStatsByUserAsync(User user)
 		{
-			return await _dbContext.Portfolios.Where(p => p.UserId == user.Id).ToListAsync();
+			return await _dbContext.Portfolios.Where(p => p.UserId == user.Id).OrderBy(p => p.CalculationDate).ToListAsync();
 		}
 		
 		public async Task UpdatePortfolioStatusesHistory(Transaction transaction)
