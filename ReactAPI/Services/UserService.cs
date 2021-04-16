@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using ReactAPI.Helper;
@@ -57,6 +56,5 @@ namespace ReactAPI.Services {
 		public static bool VerifyPassword(User user, string loginPassword) {
 			return user.Password.Equals(AuthUtils.HashString(loginPassword, user.Salt));
 		}
-		
 	}
 }

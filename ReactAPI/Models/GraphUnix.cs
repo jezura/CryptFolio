@@ -1,6 +1,4 @@
-﻿using System;
-using Newtonsoft.Json.Linq;
-
+﻿
 namespace ReactAPI.Models
 {
     public class GraphUnix

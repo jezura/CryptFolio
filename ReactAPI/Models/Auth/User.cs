@@ -6,8 +6,10 @@ using System.Text.Json.Serialization;
 
 namespace ReactAPI.Models.Auth {
 	public class User : UserBase {
+		[JsonIgnore]
 		public string RefreshToken { get; set; }
 		
+		[JsonIgnore]
 		[DataType(DataType.DateTime)]
 		[Column(TypeName = "DateTime")]
 		public DateTime? RefreshTokenExpiryTime { get; set; }
