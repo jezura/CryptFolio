@@ -58,7 +58,8 @@ namespace ReactAPI.Controllers
         }
         
         // GET: api/DataUpdate/CryptosAndHistoryPrices
-        // Method updates all Crypto entity in database
+        // Method updates all Crypto entity in database and during it adds also new price record to HistoryPrice
+        // for all supported cryptos
         [HttpGet("CryptosAndHistoryPrices")]
         public async Task<Boolean> UpdateCryptoAndAddHistoryPriceRecord()
         {

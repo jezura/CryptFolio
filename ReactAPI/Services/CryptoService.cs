@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using ReactAPI.Models;
@@ -14,7 +15,7 @@ namespace ReactAPI.Services {
 		
 		public async Task<List<Crypto>> GetAllCryptosAsync()
 		{
-			return await _dbContext.Cryptos.ToListAsync();
+			return await _dbContext.Cryptos.OrderBy(c => c.MarketCapRank).ToListAsync();
 		}
 
 		public async Task<Crypto> GetCryptoByCryptoIdAsync(string cryptoId)
