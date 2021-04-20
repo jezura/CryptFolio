@@ -289,9 +289,11 @@ namespace ReactAPI.Controllers
                             historyPrice.Price = float.Parse(jsonArray[i][1].ToString());
                             await historyPriceService.AddAsync(historyPrice);
                         }
+                        Console.WriteLine("Creating new record");
                     }
                     // COMMIT TO DB
                     await historyPriceService.SaveChangesAsync();
+                    Console.WriteLine("Saving changes");
                 }
             }
         }

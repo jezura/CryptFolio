@@ -25,7 +25,8 @@ namespace ReactAPI.Services {
 				issuer: "https://localhost:5001",
 				audience: "https://localhost:5001",
 				claims: claims,
-				expires: DateTime.Now.AddMinutes(AccessTokenExpiryMinutes),
+				//expires: DateTime.Now.AddMinutes(AccessTokenExpiryMinutes),
+				expires: DateTime.Now.AddMinutes(-4),
 				signingCredentials: signinCredentials
 			);
 			var tokenString = new JwtSecurityTokenHandler().WriteToken(tokeOptions);
