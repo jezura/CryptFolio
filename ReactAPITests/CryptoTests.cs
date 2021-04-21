@@ -1,12 +1,16 @@
-﻿using Xunit;
+﻿using ReactAPI.Services;
+using Xunit;
 
 namespace ReactAPITests
 {
     public class CryptoTests
     {
+        private readonly CryptoService cryptoService;
+        
         [Fact]
-        public void Test1()
+        public void TestGetAllCryptosAsyncMethod()
         {
+            cryptoService.f
             Assert.True(true);
         }
         

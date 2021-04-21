@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ReactAPI.Models;
-using ReactAPI.Models.Auth;
 using ReactAPI.Services;
 
 namespace ReactAPI.Controllers {
