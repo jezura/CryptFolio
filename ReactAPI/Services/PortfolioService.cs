@@ -47,11 +47,13 @@ namespace ReactAPI.Services {
 				// update current portfolio history status total value (by nearest price and crypto amount)
 				if (transaction.Action.Equals("Buy"))
 				{
+					// BUY action
 					portfolioStatus.TotalValue += (transaction.Amount * nearestPrice.Price);
 				}
 				else
 				{
-					portfolioStatus.TotalValue -= (transaction.Amount * transaction.PriceAtDatePerCoin);
+					//SOLD action
+					portfolioStatus.TotalValue -= (transaction.Amount * nearestPrice.Price);
 				}
 			}
 			// COMMIT TO DB

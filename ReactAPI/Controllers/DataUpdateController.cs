@@ -140,11 +140,13 @@ namespace ReactAPI.Controllers
                     {
                         if (ct.Action.Equals("Buy"))
                         {
+                            // BUY action
                             amount += (ct.Amount * (float) cryptoActualPrice);
                         }
                         else
                         {
-                            amount -= (ct.Amount * ct.PriceAtDatePerCoin);
+                            //SOLD action
+                            amount -= (ct.Amount * (float) cryptoActualPrice);
                         }
                     }
                 }
@@ -180,6 +182,7 @@ namespace ReactAPI.Controllers
                         updatedCrypto.PriceChange24H = (double) (jsonObject["price_change_24h"]);
                         updatedCrypto.PriceChangePercentage24H = (double) (jsonObject["price_change_percentage_24h"]);
                         updatedCrypto.MarketCap = (long) jsonObject["market_cap"];
+                        updatedCrypto.Ath = (double) (jsonObject["ath"]);
                         updatedCrypto.LastUpdated = DateTime.Parse(jsonObject["last_updated"].ToString()).AddHours(2);
                         
                         if (jsonObject["circulating_supply"].Type != JTokenType.Null)
@@ -215,7 +218,6 @@ namespace ReactAPI.Controllers
         // IT UPDATES ALSO STATIC Crypto ATTRIBUTES - ONLY FOR FIRST INITIAL CREATE
         private static void UpdateCryptosAllData(Crypto updatedCrypto, JObject jsonObject)
         {
-            updatedCrypto.Ath = (double) (jsonObject["ath"]);
             updatedCrypto.Image = (string) jsonObject["image"];
             updatedCrypto.Name = (string) jsonObject["name"];
             updatedCrypto.Symbol = (string) jsonObject["symbol"];
