@@ -1,5 +1,4 @@
 ﻿using System.Threading.Tasks;
-using ReactAPI.Models;
 using ReactAPI.Services;
 using Xunit;
 
@@ -7,16 +6,14 @@ namespace ReactAPI.Tests
 {
     public class CryptoServiceTests
     {
-        private readonly CryptoDbContext test_context = InMemoryTestDatabase.GetInMemoryTestDbContext();
-        
 
         [Fact]
-        public async Task TestGetCryptoByCryptoIdAsyncMethod()
-        {
-            await TestDataLoader.LoadTestCryptoDataAsync(test_context);
-            await test_context.SaveChangesAsync();
+        public async Task TestGetCryptoByCryptoIdAsyncMethod() {
+            var ctx = InMemoryTestDatabase.CreateNewUniqueCtx();
+            await TestDataLoader.LoadTestCryptoDataAsync(ctx);
+            await ctx.SaveChangesAsync();
 
-            CryptoService cs = new CryptoService(test_context);
+            CryptoService cs = new CryptoService(ctx);
 
             string requiredCryptoId = "bitcoin";
             
@@ -27,10 +24,11 @@ namespace ReactAPI.Tests
         [Fact]
         public async Task TestGetAllCryptosAsyncMethod()
         {
-            await TestDataLoader.LoadTestCryptoDataAsync(test_context);
-            await test_context.SaveChangesAsync();
+            var ctx = InMemoryTestDatabase.CreateNewUniqueCtx();
+            await TestDataLoader.LoadTestCryptoDataAsync(ctx);
+            await ctx.SaveChangesAsync();
 
-            CryptoService cs = new CryptoService(test_context);
+            CryptoService cs = new CryptoService(ctx);
 
             var allCryptosFromDb = await cs.GetAllCryptosAsync();
             Assert.Equal(3, allCryptosFromDb.Count);

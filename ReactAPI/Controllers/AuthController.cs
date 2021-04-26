@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Security.Claims;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using ReactAPI.Models.Auth;
 using ReactAPI.Services;
@@ -29,11 +26,7 @@ namespace ReactAPI.Controllers {
 			if (user == null || !validPassword) 
 				return Unauthorized();
 
-			var claims = new List<Claim> {
-				new(ClaimTypes.Name, user.Username),
-				new(ClaimTypes.Role, "Admin"),
-			};
-			
+			var claims = TokenService.CreateClaims(user.Username);
 			var tokens = tokenService.GenerateTokens(claims);
 			await userService.UpdateRefreshTokenAsync(user, tokens.RefreshToken);
 			

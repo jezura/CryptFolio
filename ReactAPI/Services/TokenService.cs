@@ -12,10 +12,16 @@ namespace ReactAPI.Services {
 	public class TokenService : ITokenService {
 
 		private readonly IConfiguration _config;
-		private const int AccessTokenExpiryMinutes = 5;
 
 		public TokenService(IConfiguration config) {
 			_config = config;
+		}
+
+		public static List<Claim> CreateClaims(string username) {
+			return new() {
+				new (ClaimTypes.Name, username),
+				new(ClaimTypes.Role, "User"),
+			};
 		}
 
 		private string GenerateAccessToken(IEnumerable<Claim> claims) {

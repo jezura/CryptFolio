@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
 using ReactAPI.Controllers;
 using ReactAPI.Models;
 using ReactAPI.Services;
@@ -20,7 +19,7 @@ namespace ReactAPI.Tests
         [Fact]
         public async Task TestGetCryptoByCryptoIdAsyncMethod()
         {
-            var test_context = InMemoryTestDatabase.GetInMemoryTestDbContext();
+            var test_context = InMemoryTestDatabase.CreateNewUniqueCtx();
             
             await test_context.Cryptos.AddAsync(new Crypto()
                 {

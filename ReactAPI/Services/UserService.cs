@@ -8,7 +8,7 @@ using ReactAPI.Models.Auth;
 
 namespace ReactAPI.Services {
 	public class UserService {
-		private const int RefreshTokenExpiryTime = 30;
+		public const int RefreshTokenExpiryTime = 30;
 		
 		private readonly CryptoDbContext _dbContext;
 		
