@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ReactAPI.Models;
@@ -27,6 +28,7 @@ namespace ReactAPI.Controllers {
 		}
 		
 		// GET: api/Transaction/all
+		[Authorize]
 		[HttpGet]
 		[Route("all")]
 		public async Task<ActionResult<IEnumerable<Transaction>>> GetAllTransactions()

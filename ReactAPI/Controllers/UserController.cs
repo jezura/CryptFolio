@@ -18,7 +18,7 @@ namespace ReactAPI.Controllers {
 		// GET: api/User/detail
 		[Authorize]
 		[HttpGet("detail")]
-		public async Task<ActionResult<UserDetail>> GetUsernameOfLoggedUser()
+		public async Task<ActionResult<UserDetail>> GetDetailOfLoggedUser()
 		{
 			var user = await userService.GetUserByUsernameAsync(HttpContext.User.Identity?.Name);
 			return new UserDetail(user);

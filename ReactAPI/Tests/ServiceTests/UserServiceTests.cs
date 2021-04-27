@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
+using ReactAPI.Models;
 using ReactAPI.Models.Auth;
 using ReactAPI.Services;
 using Xunit;
@@ -24,7 +25,9 @@ namespace ReactAPI.Tests {
 
 		[Fact]
 		public async Task SaveAndLoadUserTest() {
-			UserService userService = new UserService(InMemoryTestDatabase.CreateNewUniqueCtx());
+			CryptoDbContext test_context = InMemoryTestDatabase.GetInMemoryTestDbContext();
+			
+			UserService userService = new UserService(test_context);
 			await RegisterTestUser(userService);
 
 			var allUsers = await userService.GetAllUsersAsync();
@@ -40,7 +43,10 @@ namespace ReactAPI.Tests {
 
 		[Fact]
 		public async Task UserVerificationTest() {
-			UserService userService = new UserService(InMemoryTestDatabase.CreateNewUniqueCtx());
+			CryptoDbContext test_context = InMemoryTestDatabase.GetInMemoryTestDbContext();
+			await TestDataLoader.LoadTestData(test_context);
+			
+			UserService userService = new UserService(test_context);
 			await RegisterTestUser(userService);
 			var user = await userService.GetUserByUsernameAsync(Username);
 			var isValid = VerifyPassword(user, Password);
@@ -52,7 +58,10 @@ namespace ReactAPI.Tests {
 		
 		[Fact]
 		public async Task UpdateRefreshTokenTest() {
-			UserService userService = new UserService(InMemoryTestDatabase.CreateNewUniqueCtx());
+			CryptoDbContext test_context = InMemoryTestDatabase.GetInMemoryTestDbContext();
+			await TestDataLoader.LoadTestData(test_context);
+			
+			UserService userService = new UserService(test_context);
 			TokenService tokenService = new TokenService(Config);
 			await RegisterTestUser(userService);
 

@@ -35,7 +35,7 @@ namespace ReactAPI.Controllers
         // GET: api/Crypto/withFavorites
         [Authorize]
         [HttpGet("withFavorites")]
-        public async Task<ActionResult<IEnumerable<CryptoWithFavorite>>> GetAllCryptosAndFavorites()
+        public async Task<ActionResult<IEnumerable<CryptoWithFavorite>>> GetAllCryptosWithFavorites()
         {
             var user = await userService.GetUserByUsernameAsync(HttpContext.User.Identity?.Name);
             List<Crypto> cryptos = await cryptoService.GetAllCryptosAsync();

@@ -162,7 +162,7 @@ namespace ReactAPI.Controllers
 
         // Method update all supported Crypto entity (see in 'supportedCryptos' array) in local database
         // by newest received data from COINGECKO API
-        public async Task UpdateAllCryptos(JArray jsonArray, bool addRecordToHistoryPrices)
+        private async Task UpdateAllCryptos(JArray jsonArray, bool addRecordToHistoryPrices)
         {
             foreach (var crypto in jsonArray)
             {
@@ -250,7 +250,7 @@ namespace ReactAPI.Controllers
         }
             
 
-        public async Task UpdatePriceHistory(string cryptoId)
+        private async Task UpdatePriceHistory(string cryptoId)
         {
             HttpResponseMessage response =
                 await _client.GetAsync("coins/" + cryptoId + "/market_chart?vs_currency=usd&days=30&interval=hourly");

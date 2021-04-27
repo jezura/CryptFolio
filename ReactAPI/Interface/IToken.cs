@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Security.Claims;
-using ReactAPI.Models;
 using ReactAPI.Models.Auth;
 
 namespace ReactAPI.Services {
