@@ -17,8 +17,9 @@ namespace ReactAPI.Utils
         public static double DateTimeToUnixTimeStamp(DateTime dateTime)
         {
             // Unix timestamp is seconds past epoch
-            DateTime date = new DateTime(1970,1,1,0,0,0,0,DateTimeKind.Utc);
-            return (dateTime - date).TotalSeconds;
+            DateTime date = 
+                new DateTime(1970,1,1,0,0,0,0,DateTimeKind.Utc);
+            return (dateTime.AddHours(-2) - date).TotalSeconds;
         }
     }
 }

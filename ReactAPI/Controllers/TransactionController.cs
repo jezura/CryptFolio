@@ -85,5 +85,32 @@ namespace ReactAPI.Controllers {
 			
 			return Ok(new {msg = "Transaction successfully added."});
 		}
+		
+		// GET: api/Transaction/delete/{transactionId}
+		[Authorize]
+		[HttpGet] 
+		[Route("delete/{transactionId}")]
+		public async Task<ActionResult> DeleteTransactionByTransactionId(int transactionId)
+		{
+			var user = await userService.GetUserByUsernameAsync(HttpContext.User.Identity?.Name);
+			var transaction = await transactionService.GetTransactionsByUserAndTransactionIdAsync(user, transactionId);
+			
+			if (transaction != null)
+			{
+				if (!transactionService.VerifyTransactionDate(transaction.Date))
+				{
+					return BadRequest("Removing transaction date can be present or maximum 30 days old!");
+				}
+				
+				await transactionService.DeleteTransactionAsync(transaction);
+				await portfolioService.RemoveTransactionInfluenceInPortfolioStatusesHistory(transaction);
+			}
+			else
+			{
+				return BadRequest("Transaction was not found");
+			}
+
+			return Ok(new {msg = "Transaction successfully removed."});
+		}
 	}
 }

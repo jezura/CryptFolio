@@ -23,7 +23,7 @@ namespace ReactAPI.Tests
         {
             DateTime dateTimeToConvert = DateTime.Parse("2021-04-26T14:20:10+00:00");
 
-            double converted = UnixTimestampConverter.DateTimeToUnixTimeStamp(dateTimeToConvert.AddHours(-2));
+            double converted = UnixTimestampConverter.DateTimeToUnixTimeStamp(dateTimeToConvert);
             
             // Tests if conversion from Datetime to Unix Timestamp is correct
             Assert.Equal(1619446810, converted);
