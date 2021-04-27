@@ -67,7 +67,7 @@ namespace ReactAPI.Services {
 				await _dbContext.Portfolios.
 					Where(p => p.UserId == transaction.UserId
 					           && p.CalculationDate >= transaction.Date 
-					           && p.CalculationDate <= DateTime.Now).ToListAsync();
+					           && p.CalculationDate <= DateTime.Now.AddHours(2)).ToListAsync();
 
 			// for each portfolio status which needs to be corrected
 			foreach (var portfolioStatus in portfolioStatusesAfterTransaction)
