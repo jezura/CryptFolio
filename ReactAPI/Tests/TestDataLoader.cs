@@ -13,6 +13,7 @@ namespace ReactAPI.Tests
         // Static method will load needed test data to InMemory database
         public static async Task LoadTestData(CryptoDbContext test_context)
         {
+            // --- CRYPTO --
             Crypto testCrypto1 = new Crypto()
             {
                 Id = "bitcoin", Ath = 12121.1, Image = "https://somedomain.com/image/imagepath1",
@@ -40,7 +41,8 @@ namespace ReactAPI.Tests
             };
             await test_context.Cryptos.AddAsync(testCrypto3);
 
-
+            
+            // --- HISTORY PRICE --
             HistoryPrice testHp1 = new HistoryPrice()
             {
                 Id = 1, CaptureDate = DateTime.Parse("2021-03-21 18:04:50.000"),
@@ -83,7 +85,8 @@ namespace ReactAPI.Tests
             };
             await test_context.HistoryPrices.AddAsync(testHp6);
             
-
+            
+            // --- USER --
             User user1 = new User()
             {
                 Id = 1, Created = DateTime.Now.AddHours(-1), Email = "user1@email.com",
@@ -102,6 +105,8 @@ namespace ReactAPI.Tests
             };
             await test_context.AddAsync(user2);
 
+            
+            // --- TRANSACTION --
             Transaction testTransaction1 = new Transaction()
             {
                 Id = 1, Action = "Buy", Amount = 1, CryptoId = testCrypto1.Id, Date = DateTime.Now.AddDays(-1),
@@ -122,6 +127,41 @@ namespace ReactAPI.Tests
                 PriceAtDatePerCoin = 2200, UserId = user2.Id
             };
             await test_context.AddAsync(testTransaction3);
+            
+
+            // --- USER FAVORITE CRYPTO --
+            UserFavoriteCrypto testUfc1 = new UserFavoriteCrypto()
+            {
+                User = user1, Crypto = testCrypto1
+            };
+            await test_context.AddAsync(testUfc1);
+            
+            UserFavoriteCrypto testUfc2 = new UserFavoriteCrypto()
+            {
+                User = user1, Crypto = testCrypto2
+            };
+            await test_context.AddAsync(testUfc2);
+            
+            
+            // --- PORTFOLIO STATUS --
+            Portfolio testStatus1 = new Portfolio()
+            {
+                Id = 1, User = user1, TotalValue = 150000, CalculationDate = DateTime.Now
+            };
+            await test_context.Portfolios.AddAsync(testStatus1);
+            
+            Portfolio testStatus2 = new Portfolio()
+            {
+                Id = 2, User = user1, TotalValue = 140000, CalculationDate = DateTime.Now.AddHours(-4)
+            };
+            await test_context.Portfolios.AddAsync(testStatus2);
+            
+            Portfolio testStatus3 = new Portfolio()
+            {
+                Id = 3, User = user1, TotalValue = 130000, CalculationDate = DateTime.Now.AddHours(-8)
+            };
+            await test_context.Portfolios.AddAsync(testStatus3);
+            
             
             await test_context.SaveChangesAsync();
         }
